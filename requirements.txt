@@ -1,0 +1,5 @@
+Flask
+PyMySQL
+python-dotenv
+Pillow
+gunicorn; sys_platform != "win32"

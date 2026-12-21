@@ -1,0 +1,15 @@
+# /etc/systemd/system/gorent.service
+# [ ] 안의 경로·계정은 서버에 맞게 바꾼다.
+[Unit]
+Description=GO RENT (gunicorn)
+After=network.target mariadb.service
+
+[Service]
+User=[서버 계정]
+WorkingDirectory=[/home/계정/gorent_prj]
+# .env 는 앱이 직접 읽는다(SECRET_KEY, DB_*, SITE_*, COOKIE_SECURE=1, SITE_URL=https://도메인)
+ExecStart=[/home/계정/gorent_prj]/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8100 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

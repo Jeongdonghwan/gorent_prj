@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ title }} | 고렌트카{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+{{ ui.page_head(title, '안내', desc) }}
+
+<section class="wrap pt56 pb80">
+<p><a href="/" class="btn-line">홈으로</a></p>
+</section>
+{{ ui.cta_band() }}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% from "_icons.html" import icon -%}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}고렌트카{% endblock %}</title>
+<meta name="description" content="{% block desc %}{% endblock %}">
+{% block robots %}<link rel="canonical" href="{{ canonical() }}">{% endblock %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+<div class="topbar">
+<div class="wrap topbar-in">
+<span>24시간 상담·문의 <a href="tel:{{ site.phone }}" class="topbar-tel">{{ site.phone }}</a></span>
+<span class="topbar-links"><a href="/about">회사 소개</a><span aria-hidden="true" class="sep">|</span><a href="/about">오시는 길</a></span>
+</div>
+</div>
+<header class="hd">
+<div class="wrap hd-in">
+<a href="/" class="logo">
+<span class="logo-mark">
+<span class="logo-go">GO</span>
+<span class="logo-rent">RENT</span>
+</span>
+<span class="logo-ko"><span class="logo-ko-name">고렌트카</span><span class="logo-ko-en">GWANGJU · JEONNAM</span></span>
+</a>
+<nav class="nav" id="nav">
+{% for href, label in [('/', '홈'), ('/cars', '차량 안내'), ('/accident', '사고대차'), ('/long-term', '장기렌트'), ('/booking', '실시간 예약'), ('/support', '고객센터')] %}
+<a href="{{ href }}"{% if request.path == href or (href != '/' and request.path.startswith(href + '/')) %} class="on"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+<a href="/support" class="hd-cta">{{ icon('chat', 18) }}실시간 상담 <span aria-hidden="true">›</span></a>
+<button type="button" class="menu-btn" aria-label="메뉴" aria-expanded="false" aria-controls="nav">{{ icon('menu', 24) }}</button>
+</div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="ft">
+<div class="wrap ft-in">
+<div class="ft-left">
+<span class="ft-logo"><span class="ft-logo-mark"><span class="ft-logo-go">GO</span> RENT</span><span class="ft-logo-ko">고렌트카</span></span>
+<div class="ft-info">
+<p>대표 : {{ site.ceo }} &nbsp;|&nbsp; 사업자등록번호 : {{ site.biz_no }} &nbsp;|&nbsp; 주소 : {{ site.address }}</p>
+<p>전화 : {{ site.phone }} &nbsp;|&nbsp; 이메일 : {{ site.email }}</p>
+<p>Copyright © 2026 고렌트카. All rights reserved.</p>
+</div>
+</div>
+<div class="ft-links">
+<a href="/about">오시는 길</a>
+<a href="/support">고객센터</a>
+</div>
+</div>
+</footer>
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body>
+</html>

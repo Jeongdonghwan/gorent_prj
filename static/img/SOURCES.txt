@@ -1,0 +1,9 @@
+사진 출처 (위키미디어 공용, 저작권 제한 없음: CC0 / 퍼블릭 도메인). 임시 사진이며 실제 사진으로 바꿀 것.
+class-1.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Kia_Picanto_white,_Mar_2024_02.jpg
+class-2.jpg | CC0 | https://commons.wikimedia.org/wiki/File:21_Kia_K5_LXS.jpg
+class-3.jpg | CC0 | https://commons.wikimedia.org/wiki/File:23_Hyundai_Santa_Fe_SEL.jpg
+accident.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Chery_Tiggo_8_damaged,_May_2026_01.jpg
+long-term.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Writing-1209121_1920.jpg
+class-4.jpg | CC0 | https://commons.wikimedia.org/wiki/File:White_BMW_car_from_front_with_bright_headlights.jpg
+accident-delivery.jpg | CC0 | https://commons.wikimedia.org/wiki/File:Someone_handing_a_key_over.jpg
+hero.jpg | CC0 | https://commons.wikimedia.org/wiki/File:BMW_vehicle_in_a_field.jpg (좌우 뒤집고 위아래를 잘라 씀)

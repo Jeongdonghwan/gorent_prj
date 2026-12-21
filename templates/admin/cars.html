@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% set form = request.args %}
+{% block title %}차량 관리{% endblock %}
+{% block actions %}<a href="/admin/cars/new" class="btn">차량 등록</a>{% endblock %}
+{% block content %}
+<form class="filter" method="get">
+{{ ui.select('c-cl', '분류', 'class', [('', '전체')] + CLASSES.items()|list, request.args.get('class', ''), grow=false) }}
+{{ ui.select('c-st', '상태', 'status', [('', '전체'), '대여가능', '대여중', '정비중'], request.args.get('status', ''), grow=false) }}
+<div class="grow"><label for="c-q" class="lbl">검색</label><input id="c-q" name="q" type="search" class="w100" placeholder="차량번호 · 차종" value="{{ request.args.get('q', '') }}"></div>
+<button type="submit" class="btn">검색</button>
+</form>
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:14%">차량번호</th><th scope="col" style="width:14%">차종</th><th scope="col" style="width:13%">분류</th><th scope="col" style="width:10%">연식</th><th scope="col" style="width:11%">연료</th><th scope="col" style="width:13%">상태</th><th scope="col" style="width:13%">홈페이지 노출</th><th scope="col" style="width:12%">관리</th></tr></thead>
+<tbody>
+{% for c in rows %}
+<tr><td>{{ c.plate_no }}</td><td>{{ c.name }}</td><td>{{ c.class|label }}</td><td>{{ c.year }}</td><td>{{ c.fuel }}</td><td>{{ ui.badge(c.status) }}</td><td>{{ '노출' if c.is_visible else '숨김' }}</td><td><a href="/admin/cars/{{ c.id }}" class="link">수정</a></td></tr>
+{% else %}
+<tr><td colspan="8" class="muted">등록된 차량이 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+<p class="muted">차량을 등록하면 홈페이지 차량 안내에 사진 · 제원과 함께 노출됩니다.</p>
+{% endblock %}

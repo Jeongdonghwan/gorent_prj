@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% block title %}예약 관리{% endblock %}
+{% block actions %}
+<div class="btns"><a href="/admin/bookings" class="btn line">취소</a><button type="submit" form="new" class="btn">예약 등록</button></div>
+{% endblock %}
+{% block content %}
+<p class="lead">예약 직접 등록 <span>· {{ '문의에서 넘어온 예약입니다. 내용을 확인하고 등록해 주세요.' if inquiry else '전화로 받은 예약을 입력합니다.' }}</span></p>
+{{ ui.error_box() }}
+<form id="new" class="stack mw960" method="post">
+{{ ui.csrf() }}
+<section class="card">
+<h2>고객 정보</h2>
+<div class="cols2">
+{{ ui.input('bn-name', '고객명', 'name', required=true) }}
+{{ ui.input('bn-tel', '연락처', 'phone', 'tel', '010-0000-0000', required=true) }}
+</div>
+</section>
+<section class="card">
+<h2>예약 정보</h2>
+<div class="cols3">
+{{ ui.select('bn-kind', '구분', 'kind', ['사고대차', '단기렌트', '장기렌트']) }}
+{{ ui.select('bn-cls', '차량 분류', 'car_class', CLASSES.items()|list) }}
+<div><label for="bn-car" class="lbl">배정 차량</label><select id="bn-car" name="car_id" class="w100"><option value="">나중에 배정</option>{% for c in cars %}<option value="{{ c.id }}"{% if c.id|string == form.get('car_id') %} selected{% endif %}>{{ c.plate_no }} · {{ c.name }}</option>{% endfor %}</select></div>
+</div>
+<div class="cols3">
+{{ ui.input('bn-d1', '대여일', 'start_date', 'date', required=true) }}
+{{ ui.input('bn-d2', '반납일', 'end_date', 'date') }}
+{{ ui.select('bn-st', '예약 상태', 'status', ['접수대기', '배차확정']) }}
+</div>
+{{ ui.input('bn-place', '인수 장소', 'place', 'text', '예) 광주 북구 ○○공업사') }}
+<div class="cols2">
+{{ ui.input('bn-ins', '보험사', 'insurer', 'text', '사고대차인 경우') }}
+{{ ui.input('bn-insno', '보험 접수번호', 'insurance_no') }}
+</div>
+{{ ui.textarea('bn-memo', '메모', 'memo') }}
+</section>
+</form>
+{% endblock %}

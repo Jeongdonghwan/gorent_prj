@@ -1,0 +1,362 @@
+/* 사용자 화면 공통 CSS — 시안의 인라인 스타일을 값 그대로 옮긴 것. 값을 바꾸지 않는다. */
+
+/* ── 시안 <style> 블록 그대로 ── */
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111;background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2,.g3,.g4,.side{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.side{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:start}
+input,select,textarea{font:inherit;min-height:48px;border:1px solid #c9c9c4;background:#fff;padding:10px 12px;box-sizing:border-box;width:100%;border-radius:6px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;padding:0;flex:none}
+label.f{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:13px 14px;border-bottom:1px solid #e2e2dd;vertical-align:middle}
+.t thead th{background:#f4f4f1;font-weight:700;border-bottom:1px solid #111}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.tbox{overflow-x:auto;border:1px solid #ddddd8;background:#fff;border-radius:10px}
+.bookwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.book{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:14px;align-items:end}
+.g3m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.85fr);gap:20px}
+@media(max-width:900px){.bookwrap,.book,.g3m{grid-template-columns:minmax(0,1fr)}.g2,.g3,.side{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none!important}}
+
+/* ── 공통 ── */
+.ic{flex:none}
+.h-sec{font-size:28px;font-weight:900;letter-spacing:-0.5px}
+.btn-line{border:1px solid #111;padding:9px 18px;font-size:14px;font-weight:700;border-radius:6px}
+.checks{display:flex;flex-direction:column;gap:7px;font-size:14px}
+.checks li{display:flex;gap:7px;align-items:flex-start}
+
+/* ── 상단 띠 ── */
+.topbar{background:#0c0c0d;color:#d6d6d2;font-size:13px}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;min-height:38px;flex-wrap:wrap;gap:8px}
+.topbar-tel{color:#f5b800;font-weight:700;margin-left:6px;font-size:15px}
+.topbar-links{display:flex;gap:14px}
+.topbar-links .sep{color:#555}
+
+/* ── 헤더 ── */
+.hd{background:#fff;color:#111;border-bottom:1px solid #e6e6e3}
+.hd-in{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{display:flex;align-items:center;font-weight:900;font-style:italic;font-size:24px;letter-spacing:-0.5px}
+.logo-go{background:#f5b800;color:#000;padding:1px 11px 1px 9px;transform:skewX(-10deg)}
+.logo-rent{margin-left:7px}
+.logo-ko{display:flex;flex-direction:column;line-height:1.15;border-left:1px solid #cfcfca;padding-left:10px}
+.logo-ko-name{font-weight:900;font-size:18px}
+.logo-ko-en{font-size:10px;letter-spacing:1.5px;color:#555}
+.nav{display:flex;gap:34px;font-size:16px;font-weight:500}
+.nav a{padding-bottom:4px;border-bottom:3px solid transparent}
+.nav a.on{font-weight:700;border-bottom-color:#f5b800}
+.hd-cta{display:flex;align-items:center;gap:8px;background:#111;color:#fff;font-weight:700;padding:11px 18px;font-size:15px;border-radius:6px}
+
+/* ── 푸터 ── */
+.ft{background:#fff;color:#555;font-size:13px;border-top:1px solid #e6e6e3}
+.ft-in{padding-top:32px;padding-bottom:32px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.ft-left{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.ft-logo{display:flex;align-items:center;gap:10px;color:#111}
+.ft-logo-mark{font-weight:900;font-style:italic;font-size:20px}
+.ft-logo-go{background:#f5b800;color:#000;padding:1px 9px}
+.ft-logo-ko{font-weight:900;font-size:16px}
+.ft-info{display:flex;flex-direction:column;gap:3px}
+.ft-links{display:flex;gap:8px}
+.ft-links a{border:1px solid #c9c9c4;padding:9px 18px;border-radius:6px;color:#111;font-weight:500}
+
+/* ── 시안에 없어 새로 만든 것: 메뉴 버튼, 폼 오류, 사진 ── */
+.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:#fff;color:#111;border:1px solid #c9c9c4;border-radius:6px;cursor:pointer}
+@media(max-width:900px){
+.hd-in{padding-top:10px;padding-bottom:10px;row-gap:10px}
+.menu-btn{display:flex;order:1;margin-left:auto}
+.hd-cta{order:2}
+.nav.open{display:flex!important;order:3;width:100%;flex-direction:column;gap:0;padding-bottom:12px}
+.nav.open a{padding:12px 0;border-bottom:1px solid #e6e6e3}
+.nav.open a.on{border-bottom:3px solid #f5b800}
+}
+.form-err{background:#fbdcd7;color:#7a1a10;padding:12px 14px;border-radius:6px;font-size:14px;font-weight:700}
+button:disabled{opacity:.6;cursor:default}
+.pic,.cls-pic,.info-pic{position:relative;overflow:hidden}
+.pic img,.cls-pic img,.info-pic img,.hero-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.notice-body{white-space:pre-line}
+
+/* ── 하위 페이지 공통 ── */
+.ph{background:#0c0c0d;color:#fff;border-top:1px solid #2a2a2a;padding:56px 0 60px}
+.ph-crumb{font-size:14px;color:#b5b5b0}
+.ph-crumb span{color:#f5b800}
+.ph h1{font-size:44px;font-weight:900;letter-spacing:-1px;margin-top:14px;line-height:1.2}
+.ph-desc{font-size:18px;color:#d6d6d2;margin-top:12px;max-width:640px}
+.sec{padding-top:72px}
+.pt20{padding-top:20px}
+.pt56{padding-top:56px}
+.pb80{padding-bottom:80px}
+.sh{margin-bottom:24px}
+.sh p{color:#555;margin-top:6px}
+.h2{font-size:30px;font-weight:900;letter-spacing:-0.5px}
+.col{display:flex;flex-direction:column}
+.gap12{gap:12px}.gap14{gap:14px}.gap16{gap:16px}.gap18{gap:18px}.gap32{gap:32px}.gap48{gap:48px}
+.ai-c{align-items:center}.ai-s{align-items:start}
+.mt20{margin-top:20px}.mt24{margin-top:24px}
+.fw700{font-weight:700}
+.w10{width:10%}.w22{width:22%}.w30{width:30%}.w68{width:68%}.w70{width:70%}
+.t th[scope=row]{background:#f4f4f1}
+.lead{font-size:16px;color:#444}
+.note{font-size:14px;color:#555}
+.checks.lg{gap:10px;font-size:15px}
+.checks.lg li{gap:8px}
+.pic{width:100%;aspect-ratio:4 / 3;background:#efefec;color:#555;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pic.wide{aspect-ratio:16 / 10}
+.panel{border-radius:12px;background:#f3f4f6;padding:28px}
+.panel h3{font-size:20px;font-weight:900}
+.panel p{font-size:15px;color:#444;margin-top:10px}
+.panel.sm{padding:24px}
+.panel.sm h3{font-size:19px}
+.panel.sm p{margin-top:8px}
+.stepc{border:1px solid #ddddd8;border-radius:10px;padding:20px}
+.stepc-no{font-size:15px;font-weight:900;color:#8a6500}
+.stepc h3{font-size:18px;font-weight:700;margin-top:6px}
+.stepc h3+p{font-size:14px;color:#555;margin-top:4px}
+.faq{border-top:2px solid #111}
+.faq-item{padding:20px 0;border-bottom:1px solid #ddddd8}
+.faq-item h3{font-size:17px;font-weight:700}
+.faq-item h3 span{color:#8a6500;margin-right:8px}
+.faq-item p{font-size:15px;color:#444;margin-top:8px;padding-left:28px}
+.box{border:1px solid #e2e2dd;border-radius:12px;padding:32px}
+.box.shadow{box-shadow:0 8px 28px rgba(0,0,0,0.07)}
+.box h2{font-size:24px;font-weight:900}
+.agree{display:flex;gap:10px;align-items:center;font-size:14px}
+.btn-dark{min-height:52px;padding:0 32px;background:#111;color:#fff;border:0;font:inherit;font-weight:700;cursor:pointer;border-radius:6px}
+.callbox{border-radius:12px;background:#111;color:#fff;padding:28px;display:flex;flex-direction:column;gap:10px}
+.callbox p:first-child{font-size:15px;color:#d6d6d2}
+.callbox a{color:#f5b800;font-size:30px;font-weight:900;letter-spacing:-0.5px}
+.callbox p:last-child{font-size:14px;color:#b5b5b0}
+.cta{background:#0c0c0d;color:#fff}
+.cta-in{padding-top:36px;padding-bottom:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-t{font-size:24px;font-weight:900;letter-spacing:-0.5px}
+.cta-d{font-size:15px;margin-top:2px;color:#d6d6d2}
+.cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.cta-btns a{display:flex;align-items:center;gap:8px;padding:13px 22px;font-weight:700;border-radius:6px}
+.cta-line{border:1px solid #fff}
+.cta-gold{background:#f5b800;color:#000}
+
+/* ── 실시간 예약 ── */
+.prog{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.prog div{flex:1 1 200px;padding:16px 0;border-top:4px solid #ddddd8;color:#555}
+.prog div.on{border-top-color:#f5b800;color:#111}
+.prog span{font-weight:700}
+.prog span:first-child{font-weight:900;margin-right:8px}
+.h2-step{font-size:22px;font-weight:900}
+.guide{border-radius:12px;background:#f3f4f6;padding:28px;display:flex;flex-direction:column;gap:14px;border-top:4px solid #111}
+.guide h2{font-size:20px;font-weight:900}
+.guide-tel{border-top:1px solid #c9c9c4;padding-top:16px;margin-top:6px}
+.guide-tel p{font-size:14px;color:#555}
+.guide-tel a{font-size:26px;font-weight:900;letter-spacing:-0.5px}
+
+/* ── 고객센터 ── */
+.chan{border-radius:12px;background:#111;color:#fff;padding:26px}
+.chan p{font-size:14px;color:#d6d6d2}
+.chan .chan-v{font-size:24px;font-weight:900;color:#f5b800;margin-top:6px;letter-spacing:-0.5px}
+.chan .chan-s{color:#b5b5b0;margin-top:6px}
+
+/* ── 차량 목록 ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tabs a{padding:11px 22px;font-size:15px;font-weight:700;border-radius:6px;border:1px solid #c9c9c4}
+.tabs a.on{background:#111;color:#fff;border-color:#111}
+.car{border:1px solid #e2e2dd;border-radius:10px;overflow:hidden}
+.car-body{padding:18px 20px 20px}
+.car-cls{font-size:13px;color:#555}
+.car-body h3{font-size:20px;font-weight:700;margin-top:2px}
+.car-spec{font-size:14px;color:#555;margin-top:8px}
+.car-links{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:700}
+.car-links a{border-bottom:2px solid #111;padding-bottom:2px}
+.car-links a:first-child{border-bottom-color:#f5b800}
+
+/* ── 차량 상세 ── */
+.crumb{padding-top:40px}
+.crumb p{font-size:14px;color:#555}
+.cd{display:flex;flex-direction:column;gap:18px;border-top:4px solid #f5b800;padding-top:24px}
+.cd h1{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.price{border-radius:12px;background:#f3f4f6;padding:20px}
+.price p{font-size:13px;color:#555}
+.price p:last-child{margin-top:6px}
+.price .amt{font-size:24px;font-weight:900;margin-top:2px;color:#111}
+.price .amt span{font-size:14px;font-weight:400;color:#555}
+.cd-btn{text-align:center;padding:16px;font-weight:700;border-radius:6px}
+.cd-btn.dark{background:#111;color:#fff}
+.cd-btn.gold{background:#f5b800;color:#000}
+
+/* ── 메인: 히어로 ── */
+.hero{position:relative;background:#0c0c0d;color:#fff;overflow:hidden}
+.hero-pic{position:absolute;inset:0;background:#1b1c20;color:#b5b5b0;display:flex;align-items:center;justify-content:flex-end;padding-right:16%;box-sizing:border-box;font-size:15px}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg, rgba(8,8,10,0.9) 0%, rgba(8,8,10,0.6) 42%, rgba(8,8,10,0) 72%);pointer-events:none}
+.hero-in{position:relative;padding-top:56px;padding-bottom:116px;pointer-events:none}
+.hero-col{display:flex;flex-direction:column;gap:22px;max-width:500px;pointer-events:auto}
+.hero-kicker{font-size:26px;font-weight:500}
+.hero h1{font-size:58px;line-height:1.15;font-weight:900;letter-spacing:-1.5px}
+.hero-sub{font-size:19px;margin-top:10px}
+.hero-feats{display:flex;margin-top:6px}
+.hero-feat{flex:0 1 150px;text-align:center;padding:0 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-feat+.hero-feat{border-left:1px solid rgba(255,255,255,0.25)}
+.hero-feat-t{font-weight:700;font-size:16px}
+.hero-feat-d{font-size:12px;color:#d6d6d2;line-height:1.5}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.hero-book{display:flex;align-items:center;gap:10px;background:rgba(12,12,13,0.7);border:1px solid #fff;padding:0 22px;min-height:60px;font-weight:700;font-size:16px;border-radius:8px}
+.hero-tel{display:flex;align-items:center;gap:12px;background:#fff;color:#111;padding:0 22px;min-height:60px;border-radius:8px}
+.hero-tel-txt{display:flex;flex-direction:column;line-height:1.25}
+.hero-tel-label{font-size:14px;font-weight:700}
+.hero-tel-num{font-size:18px;font-weight:900}
+.hero-dots{position:absolute;left:0;right:0;bottom:78px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.hero-dots span{width:8px;height:8px;border-radius:50%;background:#8a8a85}
+.hero-dots span.on{background:#f5b800}
+
+/* ── 메인: 빠른 예약 ── */
+.qb{margin-top:-58px;position:relative}
+.qb-form{background:#111;color:#fff;border-radius:12px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,0.18)}
+.qb-form h2{font-size:22px;font-weight:900}
+.qb-desc{font-size:13px;color:#d6d6d2;margin-top:4px}
+.qb-fields{background:#fff;color:#111;border-radius:8px;padding:14px 16px 16px}
+.qb-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 40px;background:#f5b800;color:#000;font-weight:700;border-radius:6px}
+button.qb-btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+
+/* ── 메인: 차량 안내 ── */
+.sec-cars{padding-top:48px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-desc{color:#555;margin-top:2px;font-size:14px}
+.cls-card{border:1px solid #e2e2dd;border-radius:10px;overflow:hidden;background:#fff}
+.cls-pic{width:100%;aspect-ratio:4 / 3;background:#f1f2f4;color:#555;display:flex;align-items:center;justify-content:center;font-size:14px}
+.cls-body{padding:16px 16px 18px;text-align:center}
+.cls-body h3{font-size:19px;font-weight:700}
+.cls-body p{font-size:13px;color:#555;margin-top:2px}
+.cls-more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700}
+.cls-more span{font-size:10px;margin-right:5px}
+
+/* ── 메인: 사고대차·장기렌트·실시간 상담 ── */
+.sec-info{padding-top:28px}
+.info{background:#f3f4f6;border-radius:12px;padding:26px 0 26px 26px;display:flex;gap:12px;overflow:hidden}
+.info-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.info h2,.talk h2{font-size:22px;font-weight:900}
+.info-txt>p{color:#444;font-size:14px}
+.info-more{margin-top:auto;align-self:flex-start;background:#fff;border:1px solid #111;padding:9px 22px;font-size:14px;font-weight:700;border-radius:6px}
+.info-pic{width:40%;aspect-ratio:3 / 4;align-self:flex-end;background:#dfe1e5;color:#444;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:10px 0 0 10px}
+.talk{background:#111;color:#fff;border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.talk>p{color:#d6d6d2;font-size:14px}
+.talk-row{border:1px solid #4a4a4f;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:700;border-radius:8px;white-space:nowrap;font-size:15px}
+.talk-row .r{margin-left:auto}
+.talk-num{font-size:17px;font-weight:900}
+.talk-kakao{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#f5b800;color:#000;flex:none}
+
+/* ── 메인: 예약 절차 ── */
+.sec-steps{padding-top:40px;padding-bottom:48px}
+.steps-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.steps-head p{color:#555;font-size:14px}
+.steps{display:flex;gap:10px;flex-wrap:wrap}
+.step{flex:1 1 170px;border:1px solid #ddddd8;border-radius:10px;padding:16px 14px;display:flex;align-items:center;gap:12px;background:#fff}
+.step h3{font-size:15px;font-weight:700}
+.step p{font-size:12px;color:#555;margin-top:2px}
+.step-arrow{align-self:center;color:#8a8a85;font-size:18px}
+
+/* ── 메인: 하단 검정 띠 ── */
+.strip{background:#0c0c0d;color:#fff}
+.strip-in{padding-top:30px;padding-bottom:30px;gap:28px}
+.strip-item{display:flex;align-items:center;gap:16px}
+.strip-item+.strip-item{border-left:1px solid #3a3a3f;padding-left:28px}
+.strip-t{font-weight:700;font-size:17px}
+.strip-d{font-size:13px;color:#d6d6d2;margin-top:2px}
+
+/* ── 움직임 (시안에 없음, 2026-12-21 요청으로 추가) ── */
+/* 차량 안내: 자동으로 옆으로 흐르는 줄. 마우스를 올리거나 탭으로 들어오면 멈춘다 */
+.cls-rail{overflow:hidden;margin:-10px -24px;padding:10px 24px}
+.cls-track{display:flex;width:max-content;animation:cls-flow 36s linear infinite}
+.cls-rail:hover .cls-track,.cls-rail:focus-within .cls-track{animation-play-state:paused}
+.cls-track .cls-card{flex:0 0 273px;margin-right:20px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+@keyframes cls-flow{to{transform:translateX(-50%)}}
+.cls-pic img{transition:transform .5s}
+.cls-pic::after{content:'차량 보기 ›';position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;background:linear-gradient(rgba(12,12,13,0) 35%,rgba(12,12,13,.72));color:#f5b800;font-size:15px;font-weight:700;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.cls-card:hover,.cls-card:focus-within{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.14);border-color:#111}
+.cls-card:hover .cls-pic img,.cls-card:focus-within .cls-pic img{transform:scale(1.07)}
+.cls-card:hover .cls-pic::after,.cls-card:focus-within .cls-pic::after{opacity:1;transform:none}
+.cls-more::after{content:'';position:absolute;inset:0}
+.cls-more span{display:inline-block;transition:transform .25s}
+.cls-card:hover .cls-more span{transform:translateX(4px)}
+@media(max-width:900px){.cls-track .cls-card{flex-basis:230px;margin-right:14px}}
+
+/* 마우스를 올렸을 때 */
+.btn-line,.info-more,.qb-btn,.hero-book,.hero-tel,.talk-row,.step,.car,.info-pic img,.car .pic img{transition:background .2s,color .2s,border-color .2s,transform .25s,box-shadow .25s}
+.btn-line:hover,.info-more:hover{background:#111;color:#fff}
+.qb-btn:hover{background:#111;color:#f5b800}
+.hero-book:hover,.hero-tel:hover{transform:translateY(-2px)}
+.talk-row:hover{border-color:#f5b800;transform:translateX(4px)}
+.step:hover{transform:translateY(-4px);border-color:#111;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.info:hover .info-pic img{transform:scale(1.06)}
+.car:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.car:hover .pic img{transform:scale(1.05)}
+
+/* 메인 맨 위: 사진이 천천히 다가오고 글이 아래에서 올라온다 */
+.hero-pic img{animation:hero-zoom 14s ease-out both}
+.hero-col>*{animation:rise .7s ease-out both}
+.hero-col>*:nth-child(2){animation-delay:.15s}
+.hero-col>*:nth-child(3){animation-delay:.3s}
+@keyframes hero-zoom{from{transform:scale(1.08)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+/* 화면에 들어올 때 아래에서 올라온다 (site.js 가 .reveal / .in 을 붙인다) */
+.reveal{transition:opacity .6s,transform .45s,box-shadow .25s,border-color .25s,background .2s}
+.reveal:not(.in){opacity:0;transform:translateY(24px)}
+
+/* 움직임 줄이기를 켠 사람: 전부 끄고, 차량 줄은 손으로 넘긴다 */
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.reveal:not(.in){opacity:1;transform:none}
+.cls-rail{overflow-x:auto}
+}
+
+/* ── 휴대폰 폭(600px 이하) 맞춤 (2026-12-21) ── */
+@media(max-width:600px){
+body{word-break:keep-all;overflow-wrap:anywhere}
+.wrap{padding-left:16px;padding-right:16px}
+/* 맨 위 띠·헤더: 한 줄로 */
+.topbar-links{display:none}
+.topbar-in{justify-content:center}
+.hd-in{gap:8px;min-height:60px}
+.logo{gap:8px}
+.logo-mark{font-size:20px}
+.logo-ko{padding-left:8px}
+.logo-ko-name{font-size:15px}
+.logo-ko-en{display:none}
+.hd-cta{order:1;margin-left:auto;padding:9px 12px;font-size:13px;white-space:nowrap}
+.hd-cta .ic,.hd-cta span{display:none}
+.menu-btn{order:2;margin-left:0;width:40px;height:40px}
+/* 메인 맨 위 */
+.hero-in{padding-top:36px;padding-bottom:96px}
+.hero-shade{background:linear-gradient(90deg,rgba(8,8,10,.9),rgba(8,8,10,.55))}
+.hero-pic img{object-position:72% 50%}
+.hero-col{gap:18px}
+.hero-kicker{font-size:18px}
+.hero h1{font-size:40px}
+.hero-sub{font-size:15px;margin-top:8px}
+.hero-feat{flex:1 1 0;padding:0 6px}
+.hero-feat svg{width:28px;height:28px}
+.hero-feat-t{font-size:13px}
+.hero-feat-d{display:none}
+.hero-btns a{flex:1 1 100%;justify-content:center}
+.qb-form{padding:18px 16px}
+.cls-rail{margin:-10px -16px;padding:10px 16px}
+.info{padding:22px 0 22px 18px}
+/* 예약 절차: 화살표 빼고 한 줄에 하나 */
+.step-arrow{display:none}
+.step{flex-basis:100%}
+/* 하단 검정 띠: 아이콘 위, 글 아래 */
+.strip-in{gap:22px 12px}
+.strip-item{flex-direction:column;text-align:center;gap:8px}
+.strip-item+.strip-item{border-left:0;padding-left:0}
+.strip-t{font-size:14px}
+.strip-d{font-size:12px}
+/* 차량 카드·전화 상자·표 */
+.car-body{padding:14px 12px 16px}
+.car-body h3{font-size:17px}
+.car-spec{font-size:13px}
+.car-links{gap:10px;font-size:13px;white-space:nowrap}
+.callbox{padding:22px 18px}
+.callbox a{font-size:26px;white-space:nowrap}
+.t thead th{white-space:nowrap}
+}

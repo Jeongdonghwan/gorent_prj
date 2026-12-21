@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어드민 예약 등록</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111;background:#f4f4f1;line-height:1.5;font-size:14px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+input,select,textarea{font:inherit;min-height:44px;border:1px solid #c9c9c4;background:#fff;padding:0 12px;box-sizing:border-box;border-radius:6px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;min-width:600px}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #e2e2dd;vertical-align:middle;white-space:nowrap}
+.t thead th{background:#fafaf8;font-weight:700;border-bottom:1px solid #111}
+.t tbody tr:last-child td{border-bottom:0}
+.tbox{overflow-x:auto;border:1px solid #ddddd8;background:#fff}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div style="width: 100%">
+<div style="display: flex; flex-wrap: wrap; min-height: 1000px">
+<aside style="flex: 1 1 220px; max-width: 100%; background: #0c0c0d; color: #fff; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<a href="admin-dashboard.html" style="display: flex; align-items: center; gap: 10px; padding: 0 8px"><span style="font-weight: 900; font-style: italic; font-size: 20px"><span style="background: #f5b800; color: #000; padding: 1px 8px">GO</span> RENT</span><span style="font-size: 12px; color: #b5b5b0">관리자</span></a>
+<nav style="display: flex; flex-direction: column; gap: 4px"><a href="admin-dashboard.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; color: #d6d6d2">대시보드</a><a href="admin-bookings.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; background: #f5b800; color: #000; font-weight: 700">예약 관리</a><a href="admin-cars.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; color: #d6d6d2">차량 관리</a><a href="admin-inquiries.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; color: #d6d6d2">문의 관리</a><a href="admin-notices.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; color: #d6d6d2">공지 관리</a><a href="admin-faq.html" style="display: block; padding: 12px 16px; border-radius: 6px; font-size: 15px; color: #d6d6d2">FAQ 관리</a></nav>
+<div style="margin-top: auto; display: flex; flex-direction: column"><a href="index.html" style="padding: 10px 16px; font-size: 14px; color: #b5b5b0">홈페이지 바로가기 →</a><a href="admin-login.html" style="padding: 10px 16px; font-size: 14px; color: #b5b5b0">로그아웃</a></div>
+</aside>
+<main style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div><h1 style="font-size: 26px; font-weight: 900; letter-spacing: -0.5px">예약 관리</h1><p style="color: #555; margin-top: 2px">화면의 이름 · 수치는 모두 예시 데이터입니다.</p></div>
+<div style="display: flex; gap: 8px"><a href="admin-bookings.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; box-sizing: border-box; background: #fff; color: #111; border: 1px solid #111; font-weight: 700; border-radius: 6px">취소</a><button type="button" style="min-height: 44px; padding: 0 20px; background: #111; color: #fff; border: 0; font: inherit; font-weight: 700; cursor: pointer; border-radius: 6px">예약 등록</button></div>
+</div>
+<p style="font-size: 16px; font-weight: 700">예약 직접 등록 <span style="font-weight: 400; color: #555">· 전화로 받은 예약을 입력합니다.</span></p><form style="display: flex; flex-direction: column; gap: 20px; max-width: 960px"><section style="background: #fff; border: 1px solid #ddddd8; padding: 24px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 18px; font-weight: 900">고객 정보</h2><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div><label for="bn-name" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">고객명</label><input id="bn-name" type="text" placeholder="" style="width: 100%"></div><div><label for="bn-tel" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">연락처</label><input id="bn-tel" type="tel" placeholder="010-0000-0000" style="width: 100%"></div></div></section><section style="background: #fff; border: 1px solid #ddddd8; padding: 24px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 18px; font-weight: 900">예약 정보</h2><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px"><div><label for="bn-kind" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">구분</label><select id="bn-kind" style="width: 100%"><option>사고대차</option><option>단기렌트</option><option>장기렌트</option></select></div><div><label for="bn-cls" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">차량 분류</label><select id="bn-cls" style="width: 100%"><option>경차 / 소형</option><option>준중형 / 중형</option><option>SUV / RV</option><option>수입차</option></select></div><div><label for="bn-car" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">배정 차량</label><select id="bn-car" style="width: 100%"><option>나중에 배정</option><option>12가 3456 · K8</option><option>78라 1234 · K5</option><option>56다 7890 · 아반떼</option></select></div></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px"><div><label for="bn-d1" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">대여일</label><input id="bn-d1" type="date" placeholder="" style="width: 100%"></div><div><label for="bn-d2" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">반납일</label><input id="bn-d2" type="date" placeholder="" style="width: 100%"></div><div><label for="bn-st" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">예약 상태</label><select id="bn-st" style="width: 100%"><option>접수 대기</option><option>배차 확정</option></select></div></div><div><label for="bn-place" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">인수 장소</label><input id="bn-place" type="text" placeholder="예) 광주 북구 ○○공업사" style="width: 100%"></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div><label for="bn-ins" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">보험사</label><input id="bn-ins" type="text" placeholder="사고대차인 경우" style="width: 100%"></div><div><label for="bn-insno" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">보험 접수번호</label><input id="bn-insno" type="text" placeholder="" style="width: 100%"></div></div><div><label for="bn-memo" style="display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px">메모</label><textarea id="bn-memo" rows="4" placeholder="" style="width: 100%; padding: 10px 12px"></textarea></div></section></form>
+</main>
+</div>
+</div>
+</body>
+</html>

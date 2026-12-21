@@ -1,0 +1,49 @@
+{#- 관리자 화면 조각. 사용: {% import "admin/_ui.html" as ui with context %} — form(입력값)·error 를 읽는다. -#}
+
+{%- macro badge(status) -%}
+{%- set cls = {'접수대기': 'b-wait', '신규': 'b-wait', '배차확정': 'b-ok', '답변완료': 'b-ok', '대여가능': 'b-ok',
+               '대여중': 'b-on', '반납완료': 'b-done', '취소': 'b-bad', '정비중': 'b-bad'} -%}
+<span class="badge {{ cls.get(status, 'b-done') }}">{{ status|label }}</span>
+{%- endmacro -%}
+
+{%- macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro -%}
+
+{%- macro error_box() -%}
+{% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+{%- endmacro -%}
+
+{%- macro input(id, label, name, type='text', ph='', value=none, required=false) -%}
+<div><label class="lbl" for="{{ id }}">{{ label }}</label><input id="{{ id }}" name="{{ name }}" type="{{ type }}" class="w100" value="{{ form.get(name) or '' if value is none else value or '' }}" placeholder="{{ ph }}"{% if required %} required{% endif %}></div>
+{%- endmacro -%}
+
+{#- options: 글자 또는 (값, 보이는 글자). value 를 주지 않으면 form 에서 읽는다. grow=false 면 폭을 늘리지 않는다(필터 줄) -#}
+{%- macro select(id, label, name, options, value=none, grow=true) -%}
+{%- set cur = (form.get(name) if value is none else value)|string -%}
+<div><label class="lbl" for="{{ id }}">{{ label }}</label><select id="{{ id }}" name="{{ name }}"{% if grow %} class="w100"{% endif %}>
+{%- for o in options %}{% set v = (o if o is string else o[0])|string %}<option value="{{ v }}"{% if v == cur %} selected{% endif %}>{{ o|label if o is string else o[1] }}</option>{% endfor -%}
+</select></div>
+{%- endmacro -%}
+
+{%- macro textarea(id, label, name, ph='', rows=4) -%}
+<div><label class="lbl" for="{{ id }}">{{ label }}</label><textarea id="{{ id }}" name="{{ name }}" rows="{{ rows }}" class="w100" placeholder="{{ ph }}">{{ form.get(name) or '' }}</textarea></div>
+{%- endmacro -%}
+
+{%- macro check(id, label, name) -%}
+<div class="check"><input id="{{ id }}" name="{{ name }}" type="checkbox" value="1"{% if form.get(name) %} checked{% endif %}><label for="{{ id }}">{{ label }}</label></div>
+{%- endmacro -%}
+
+{#- 상담 기록 목록 -#}
+{%- macro logs_list(logs) -%}
+{% for l in logs %}<div class="log"><p>{{ l.created_at|mdhm }} · {{ l.username or '시스템' }}</p><p>{{ l.content }}</p></div>{% endfor %}
+{%- endmacro -%}
+
+{#- 예약 행의 "차량" 칸: 배정 차량 → 희망 차량 → 차량 분류 -#}
+{%- macro booking_car(b) -%}
+{{ b.car_name or b.wish_car or (b.car_class|label if b.car_class else '') }}
+{%- endmacro -%}
+
+{%- macro period(b) -%}
+{{ b.start_date|md }} ~{% if b.end_date %} {{ b.end_date|md }}{% endif %}
+{%- endmacro -%}

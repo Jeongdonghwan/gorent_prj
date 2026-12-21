@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ meta.long_term.title }}{% endblock %}
+{% block desc %}{{ meta.long_term.desc }}{% endblock %}
+{% block content %}
+{{ ui.page_head('장기렌트', '장기렌트', '초기 비용 부담 없이, 월 렌트료 하나로 장기간 편리하게 이용하세요.') }}
+
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">장기렌트가 좋은 이유</h2></div>
+<div class="g4">
+<div class="panel sm"><h3>초기 비용 부담 없이</h3><p>차량 구입 비용 없이 월 렌트료만으로 이용합니다.</p></div>
+<div class="panel sm"><h3>세금 · 보험료 포함</h3><p>자동차세와 보험료가 월 렌트료에 포함됩니다.</p></div>
+<div class="panel sm"><h3>정비 서비스 제공</h3><p>소모품 교환과 정기 점검을 지원합니다.</p></div>
+<div class="panel sm"><h3>법인 · 개인 모두 가능</h3><p>사업자는 비용 처리 상담도 함께 받으실 수 있습니다.</p></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="g2">
+<div class="box col gap16">
+<h2>개인 고객</h2>
+{{ ui.checks(['계약 기간 [12 ~ 60개월]', '필요 서류: 운전면허증, [추가 서류]', '만기 시 반납 또는 [인수 조건]']) }}
+</div>
+<div class="box col gap16">
+<h2>법인 · 개인사업자</h2>
+{{ ui.checks(['계약 기간 [12 ~ 60개월]', '필요 서류: 사업자등록증, [추가 서류]', '업무용 차량 여러 대 계약 상담 가능']) }}
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">진행 절차</h2></div>
+{{ ui.steps([
+  ('견적 문의', '차종 · 기간 · 조건 상담'),
+  ('심사 · 계약', '서류 확인 후 계약 체결'),
+  ('차량 인도', '원하시는 곳으로 배차'),
+  ('이용 · 정비 지원', '계약 기간 동안 관리 지원'),
+]) }}
+</section>
+
+<section id="quote" class="wrap sec pb80">
+<form class="box shadow col gap16" method="post" action="/long-term#quote">
+{{ ui.tokens() }}
+<h2>장기렌트 견적 문의</h2>
+{{ ui.error_box() }}
+<div class="g3">
+{{ ui.field('l-name', '이름 / 상호', 'name', required=true) }}
+{{ ui.field('l-tel', '연락처', 'phone', 'tel', '010-0000-0000', required=true) }}
+{{ ui.select('l-kind', '구분', 'customer', ['개인', '개인사업자', '법인']) }}
+</div>
+<div class="g3">
+{{ ui.field('l-car', '희망 차종', 'wish_car', 'text', '예) K8, 쏘렌토') }}
+{{ ui.select('l-term', '계약 기간', 'term', [('', '선택해 주세요'), '12개월', '24개월', '36개월', '48개월', '60개월']) }}
+{{ ui.select('l-km', '연간 주행거리', 'mileage', [('', '선택해 주세요'), '1만 km 이하', '2만 km 이하', '3만 km 이하', '무제한']) }}
+</div>
+{{ ui.textarea('l-memo', '문의 내용', 'content') }}
+{{ ui.agree('l-agree') }}
+<div><button type="submit" class="btn-dark">견적 문의하기</button></div>
+</form>
+</section>
+
+{{ ui.cta_band() }}
+{% endblock %}

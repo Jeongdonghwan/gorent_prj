@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ meta.support.title }}{% endblock %}
+{% block desc %}{{ meta.support.desc }}{% endblock %}
+{% block content %}
+{{ ui.page_head('고객센터', '고객센터', '궁금한 점을 빠르게 해결해 드립니다.') }}
+
+<section class="wrap pt56">
+<div class="g3">
+<div class="chan"><p>전화 상담</p><p class="chan-v"><a href="tel:{{ site.phone }}">{{ site.phone }}</a></p><p class="chan-s">24시간</p></div>
+{# 채널 주소·수신 번호 미정(미정 사항 3) — 정해지면 링크로 바꾼다 #}
+<div class="chan"><p>카카오톡 상담</p><p class="chan-v">[카카오톡 채널]</p><p class="chan-s">바로가기 →</p></div>
+<div class="chan"><p>문자 상담</p><p class="chan-v">[문자 수신 번호]</p><p class="chan-s">바로가기 →</p></div>
+</div>
+</section>
+
+<section id="notice" class="wrap sec">
+<div class="sh"><h2 class="h2">공지사항</h2></div>
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" class="w10">번호</th><th scope="col" class="w68">제목</th><th scope="col" class="w22">등록일</th></tr></thead>
+<tbody>
+{% for n in notices %}
+<tr><td>{{ notices|length - loop.index0 }}</td><td><a href="/notice/{{ n.id }}">{{ n.title }}</a></td><td>{{ n.created_at|ymd }}</td></tr>
+{% else %}
+<tr><td colspan="3">등록된 공지가 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+</section>
+
+{% if faqs %}
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">자주 묻는 질문</h2></div>
+{{ ui.faq(faqs) }}
+</section>
+{% endif %}
+
+<section id="ask" class="wrap sec pb80">
+<form class="box shadow col gap16" method="post" action="/support#ask">
+{{ ui.tokens() }}
+<h2>1:1 문의</h2>
+{{ ui.error_box() }}
+<div class="g3">
+{{ ui.field('s-name', '이름', 'name', required=true) }}
+{{ ui.field('s-tel', '연락처', 'phone', 'tel', '010-0000-0000', required=true) }}
+{{ ui.select('s-kind', '문의 유형', 'kind', [('', '선택해 주세요'), '사고대차', '단기렌트', '장기렌트', '기타'], required=true) }}
+</div>
+{{ ui.textarea('s-memo', '문의 내용', 'content') }}
+{{ ui.agree('s-agree') }}
+<div><button type="submit" class="btn-dark">문의 남기기</button></div>
+</form>
+</section>
+{% endblock %}

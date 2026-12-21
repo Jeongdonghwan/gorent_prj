@@ -1,0 +1,74 @@
+{#- 여러 페이지가 같이 쓰는 조각. 사용: {% import "_parts.html" as ui with context %}
+    폼 조각은 뷰가 넘긴 form(직전 입력값)·error 를 읽는다. -#}
+{%- from "_icons.html" import icon -%}
+
+{#- 하위 페이지 상단 검정 띠 -#}
+{%- macro page_head(title, crumb, desc) -%}
+<section class="ph">
+<div class="wrap">
+<p class="ph-crumb">홈 &nbsp;/&nbsp; <span>{{ crumb }}</span></p>
+<h1>{{ title }}</h1>
+<p class="ph-desc">{{ desc }}</p>
+</div>
+</section>
+{%- endmacro -%}
+
+{#- 푸터 위 "지금 바로 상담받으세요" 띠 -#}
+{%- macro cta_band() -%}
+<section class="cta">
+<div class="wrap cta-in">
+<div><p class="cta-t">지금 바로 상담받으세요</p><p class="cta-d">24시간 상담 · 광주 · 전남 전지역 배차</p></div>
+<div class="cta-btns">
+<a href="/booking" class="cta-line">{{ icon('calendar', 20) }}실시간 예약하기</a>
+<a href="tel:{{ site.phone }}" class="cta-gold">{{ icon('phone', 20) }}전화 상담 {{ site.phone }}</a>
+</div>
+</div>
+</section>
+{%- endmacro -%}
+
+{#- 사진 자리. path(static 기준)가 있으면 사진, 없으면 같은 비율의 회색 칸에 label 글자 -#}
+{%- macro pic(path, label, cls='pic') -%}
+<div data-picture-slot class="{{ cls }}">{% if path %}<img src="{{ url_for('static', filename=path) }}" alt="{{ label }}" loading="lazy">{% else %}{{ label }}{% endif %}</div>
+{%- endmacro -%}
+
+{%- macro checks(items) -%}
+<ul class="checks lg">{% for t in items %}<li>{{ icon('check', 20) }}<span>{{ t }}</span></li>{% endfor %}</ul>
+{%- endmacro -%}
+
+{#- items: [(제목, 설명), ...] -#}
+{%- macro steps(items) -%}
+<div class="g4 gap14">{% for title, desc in items %}<div class="stepc"><p class="stepc-no">STEP {{ '%02d' % loop.index }}</p><h3>{{ title }}</h3><p>{{ desc }}</p></div>{% endfor %}</div>
+{%- endmacro -%}
+
+{#- rows: faqs 표의 행 -#}
+{%- macro faq(rows) -%}
+<div class="faq">{% for r in rows %}<div class="faq-item"><h3><span>Q.</span>{{ r.question }}</h3><p>{{ r.answer }}</p></div>{% endfor %}</div>
+{%- endmacro -%}
+
+{#- 폼: CSRF 토큰 + 한 번만 쓰는 토큰(중복 제출 방지) -#}
+{%- macro tokens() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="nonce" value="{{ new_nonce() }}">
+{%- endmacro -%}
+
+{%- macro error_box() -%}
+{% if error %}<p class="form-err" role="alert">{{ error }}</p>{% endif %}
+{%- endmacro -%}
+
+{%- macro field(id, label, name, type='text', ph='', required=false) -%}
+<div><label class="f" for="{{ id }}">{{ label }}</label><input id="{{ id }}" name="{{ name }}" type="{{ type }}" value="{{ form.get(name, '') }}" placeholder="{{ ph }}"{% if required %} required{% endif %}></div>
+{%- endmacro -%}
+
+{#- options: 글자 또는 (값, 보이는 글자) -#}
+{%- macro select(id, label, name, options, required=false) -%}
+<div><label class="f" for="{{ id }}">{{ label }}</label><select id="{{ id }}" name="{{ name }}"{% if required %} required{% endif %}>
+{%- for o in options %}{% set v = o if o is string else o[0] %}<option value="{{ v }}"{% if v == form.get(name, '') %} selected{% endif %}>{{ o if o is string else o[1] }}</option>{% endfor -%}
+</select></div>
+{%- endmacro -%}
+
+{%- macro textarea(id, label, name, ph='') -%}
+<div><label class="f" for="{{ id }}">{{ label }}</label><textarea id="{{ id }}" name="{{ name }}" rows="4" placeholder="{{ ph }}">{{ form.get(name, '') }}</textarea></div>
+{%- endmacro -%}
+
+{%- macro agree(id) -%}
+<div class="agree"><input id="{{ id }}" name="agree" type="checkbox" value="1" required{% if form.get('agree') %} checked{% endif %}><label for="{{ id }}">개인정보 수집 및 이용에 동의합니다.</label></div>
+{%- endmacro -%}

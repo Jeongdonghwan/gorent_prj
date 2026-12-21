@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ meta.cars.title }}{% endblock %}
+{% block desc %}{{ meta.cars.desc }}{% endblock %}
+{% block content %}
+{{ ui.page_head('차량 안내', '차량 안내', '경차부터 수입차까지, 필요한 차종을 바로 배차해 드립니다.') }}
+
+<section id="list" class="wrap pt56 pb80">
+<div class="tabs">
+<a href="/cars#list"{% if not cls %} class="on"{% endif %}>전체</a>
+{% for key, name in CLASSES.items() %}
+<a href="/cars?class={{ key }}#list"{% if cls == key %} class="on"{% endif %}>{{ name }}</a>
+{% endfor %}
+</div>
+<div class="g4">
+{% for c in cars %}
+<div class="car">{{ ui.pic(c.photo, c.name ~ ' 사진') }}<div class="car-body"><p class="car-cls">{{ c.class|label }}</p><h3>{{ c.name }}</h3><p class="car-spec">{{ c.year or '[연식]' }} · {{ c.fuel or '[연료]' }} · {{ c.daily_price|won if c.daily_price else '[일 대여료]' }}</p><div class="car-links"><a href="/cars/{{ c.id }}">상세 보기</a><a href="/booking?car_id={{ c.id }}">예약하기</a></div></div></div>
+{% endfor %}
+</div>
+<p class="note mt24">찾으시는 차량이 목록에 없어도 전화로 문의해 주세요. 보유 차량은 수시로 바뀝니다.</p>
+</section>
+
+{{ ui.cta_band() }}
+{% endblock %}

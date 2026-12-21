@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% set form = {} %}
+{% block title %}문의 관리{% endblock %}
+{% block actions %}<a href="/admin/inquiries.csv" class="btn line">엑셀 다운로드</a>{% endblock %}
+{% block content %}
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:13%">접수 일시</th><th scope="col" style="width:9%">고객명</th><th scope="col" style="width:14%">연락처</th><th scope="col" style="width:10%">유형</th><th scope="col" style="width:32%">문의 내용</th><th scope="col" style="width:10%">상태</th><th scope="col" style="width:12%">관리</th></tr></thead>
+<tbody>
+{% for q in rows %}
+<tr><td>{{ q.created_at|mdhm }}</td><td>{{ q.name }}</td><td>{{ q.phone|mask_phone }}</td><td>{{ q.kind }}</td><td>{{ (q.content or q.source)|truncate(40) }}</td><td>{{ ui.badge(q.status) }}</td><td><a href="/admin/inquiries?id={{ q.id }}#panel" class="link">상담 기록</a></td></tr>
+{% else %}
+<tr><td colspan="7" class="muted">문의가 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+{% if picked %}
+<section id="panel" class="card gold narrow">
+<h2>{{ picked.name }} · {{ picked.kind }}</h2>
+<p class="muted">{{ picked.created_at|mdhm }} · <a href="tel:{{ picked.phone }}">{{ picked.phone }}</a> · {{ picked.source }}</p>
+{% if picked.extra %}<p class="muted">{% for k, v in picked.extra.items() %}{{ k }}: {{ v }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endif %}
+<p class="quote">{{ picked.content or '(내용 없음)' }}</p>
+{% if picked.booking %}<p>예약으로 전환됨: <a href="/admin/bookings/{{ picked.booking.id }}" class="link">{{ picked.booking.booking_no }}</a></p>{% endif %}
+{{ ui.logs_list(logs) }}
+<form method="post" class="stack12">
+{{ ui.csrf() }}
+<input type="hidden" name="id" value="{{ picked.id }}">
+<label for="i-memo" class="lbl" style="margin:0">상담 기록</label>
+<textarea id="i-memo" name="content" rows="5" class="w100" placeholder="통화 내용 · 처리 결과를 남겨 주세요."></textarea>
+<div class="btns"><button type="submit" class="btn">기록 저장</button><button type="button" class="btn line" disabled title="문자 발송 업체가 정해지면 열립니다">문자 보내기</button>{% if not picked.booking %}<a href="/admin/bookings/new?inquiry={{ picked.id }}" class="btn line">예약으로 전환</a>{% endif %}</div>
+</form>
+</section>
+{% endif %}
+{% endblock %}

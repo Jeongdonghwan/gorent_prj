@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고렌트 사고대차</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111;background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2,.g3,.g4,.side{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.side{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:start}
+input,select,textarea{font:inherit;min-height:48px;border:1px solid #c9c9c4;background:#fff;padding:10px 12px;box-sizing:border-box;width:100%;border-radius:6px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;padding:0;flex:none}
+label.f{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:13px 14px;border-bottom:1px solid #e2e2dd;vertical-align:middle}
+.t thead th{background:#f4f4f1;font-weight:700;border-bottom:1px solid #111}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.tbox{overflow-x:auto;border:1px solid #ddddd8;background:#fff;border-radius:10px}
+.bookwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.book{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:14px;align-items:end}
+.g3m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.85fr);gap:20px}
+@media(max-width:900px){.bookwrap,.book,.g3m{grid-template-columns:minmax(0,1fr)}.g2,.g3,.side{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none!important}}
+</style>
+</head>
+<body>
+<div style="width: 100%">
+<div style="background: #0c0c0d; color: #d6d6d2; font-size: 13px">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; min-height: 38px; flex-wrap: wrap; gap: 8px">
+<span>24시간 상담·문의 <a href="tel:070-7806-9177" style="color: #f5b800; font-weight: 700; margin-left: 6px; font-size: 15px">070-7806-9177</a></span>
+<span style="display: flex; gap: 14px"><a href="about.html">회사 소개</a><span aria-hidden="true" style="color: #555">|</span><a href="about.html">오시는 길</a></span>
+</div>
+</div>
+<header style="background: #fff; color: #111; border-bottom: 1px solid #e6e6e3">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px">
+<span style="display: flex; align-items: center; font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: -0.5px">
+<span style="background: #f5b800; color: #000; padding: 1px 11px 1px 9px; transform: skewX(-10deg)">GO</span>
+<span style="margin-left: 7px">RENT</span>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.15; border-left: 1px solid #cfcfca; padding-left: 10px"><span style="font-weight: 900; font-size: 18px">고렌트카</span><span style="font-size: 10px; letter-spacing: 1.5px; color: #555">GWANGJU · JEONNAM</span></span>
+</a>
+<nav class="nav" style="display: flex; gap: 34px; font-size: 16px; font-weight: 500">
+<a href="index.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">홈</a>
+<a href="cars.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">차량 안내</a>
+<a href="accident.html" style="font-weight: 700; padding-bottom: 4px; border-bottom: 3px solid #f5b800">사고대차</a>
+<a href="long-term.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">장기렌트</a>
+<a href="booking.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">실시간 예약</a>
+<a href="support.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">고객센터</a>
+</nav>
+<a href="support.html" style="display: flex; align-items: center; gap: 8px; background: #111; color: #fff; font-weight: 700; padding: 11px 18px; font-size: 15px; border-radius: 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"/></svg>실시간 상담 <span aria-hidden="true">›</span></a>
+</div>
+</header><section style="background: #0c0c0d; color: #fff; border-top: 1px solid #2a2a2a; padding: 56px 0 60px">
+<div class="wrap">
+<p style="font-size: 14px; color: #b5b5b0">홈 &nbsp;/&nbsp; <span style="color: #f5b800">사고대차</span></p>
+<h1 style="font-size: 44px; font-weight: 900; letter-spacing: -1px; margin-top: 14px; line-height: 1.2">사고대차</h1>
+<p style="font-size: 18px; color: #d6d6d2; margin-top: 12px; max-width: 640px">사고로 차량을 수리하는 동안, 보험 처리부터 배차까지 고렌트가 한 번에 도와드립니다.</p>
+</div>
+</section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div class="g2" style="gap: 48px; align-items: center"><div style="display: flex; flex-direction: column; gap: 18px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">수리 기간 동안<br>불편 없이 타실 수 있도록</h2><p style="font-size: 16px; color: #444">교통사고나 차량 수리로 내 차를 쓸 수 없는 기간에 대신 이용하는 차량이 사고대차입니다. 전화 한 통이면 보험사 접수 확인부터 차량 배차, 반납까지 고렌트가 진행합니다.</p><ul style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>보험사 접수 대행</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>보험 · 자차 수리 차량 대차</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>동급 차종 신속 배차</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>광주 · 전남 전지역, 원하시는 곳으로 배차</span></li></ul></div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #efefec; color: #555; display: flex; align-items: center; justify-content: center; font-size: 14px">사고대차 차량 인도 사진</div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div style="margin-bottom: 24px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">이런 경우 이용하실 수 있습니다</h2></div><div class="g3"><div style="border-radius: 12px; background: #f3f4f6; padding: 28px"><h3 style="font-size: 20px; font-weight: 900">상대방 과실 사고</h3><p style="font-size: 15px; color: #444; margin-top: 10px">상대 보험사 접수번호만 알려주시면 대차 절차를 안내해 드립니다.</p></div><div style="border-radius: 12px; background: #f3f4f6; padding: 28px"><h3 style="font-size: 20px; font-weight: 900">자차 수리</h3><p style="font-size: 15px; color: #444; margin-top: 10px">자차 보험 또는 자비로 수리하는 기간에도 이용하실 수 있습니다.</p></div><div style="border-radius: 12px; background: #f3f4f6; padding: 28px"><h3 style="font-size: 20px; font-weight: 900">과실 협의 중인 사고</h3><p style="font-size: 15px; color: #444; margin-top: 10px">과실 비율이 정해지지 않았어도 먼저 상담받아 보세요.</p></div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div style="margin-bottom: 24px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">진행 절차</h2><p style="color: #555; margin-top: 6px">전화 한 통으로 시작됩니다.</p></div><div class="g4" style="gap: 14px"><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 01</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">상담 전화</h3><p style="font-size: 14px; color: #555; margin-top: 4px">사고 내용과 필요한 차종 확인</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 02</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">보험 접수 확인</h3><p style="font-size: 14px; color: #555; margin-top: 4px">보험사 접수번호 확인 및 대행</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 03</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">차량 배차</h3><p style="font-size: 14px; color: #555; margin-top: 4px">공업사 · 자택 등 원하시는 곳으로</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 04</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">수리 완료 후 반납</h3><p style="font-size: 14px; color: #555; margin-top: 4px">수리가 끝나면 차량 회수</p></div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div style="margin-bottom: 24px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">자주 묻는 질문</h2></div><div style="border-top: 2px solid #111"><div style="padding: 20px 0; border-bottom: 1px solid #ddddd8"><h3 style="font-size: 17px; font-weight: 700"><span style="color: #8a6500; margin-right: 8px">Q.</span>사고 직후 바로 차량을 받을 수 있나요?</h3><p style="font-size: 15px; color: #444; margin-top: 8px; padding-left: 28px">24시간 상담 가능하며, 보유 차량 상황에 따라 가장 빠른 시간에 배차해 드립니다.</p></div><div style="padding: 20px 0; border-bottom: 1px solid #ddddd8"><h3 style="font-size: 17px; font-weight: 700"><span style="color: #8a6500; margin-right: 8px">Q.</span>어떤 차종으로 대차받을 수 있나요?</h3><p style="font-size: 15px; color: #444; margin-top: 8px; padding-left: 28px">경차부터 수입차까지 보유하고 있으며, 사고 차량과 동급 차종을 기준으로 안내해 드립니다.</p></div><div style="padding: 20px 0; border-bottom: 1px solid #ddddd8"><h3 style="font-size: 17px; font-weight: 700"><span style="color: #8a6500; margin-right: 8px">Q.</span>비용은 누가 부담하나요?</h3><p style="font-size: 15px; color: #444; margin-top: 8px; padding-left: 28px">[보험 처리 기준 · 자기부담 여부 등 실제 운영 기준 입력]</p></div><div style="padding: 20px 0; border-bottom: 1px solid #ddddd8"><h3 style="font-size: 17px; font-weight: 700"><span style="color: #8a6500; margin-right: 8px">Q.</span>배차 가능한 지역은 어디인가요?</h3><p style="font-size: 15px; color: #444; margin-top: 8px; padding-left: 28px">광주 전지역과 전남 전지역에 배차해 드립니다.</p></div></div></section><section id="consult" class="wrap" style="padding-top: 72px; padding-bottom: 80px"><form class="side" style="border: 1px solid #e2e2dd; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.07); padding: 32px"><div style="display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 24px; font-weight: 900">사고대차 상담 신청</h2><div class="g2"><div><label class="f" for="a-name">이름</label><input id="a-name" type="text" placeholder=""></div><div><label class="f" for="a-tel">연락처</label><input id="a-tel" type="tel" placeholder="010-0000-0000"></div></div><div><label class="f" for="a-type">사고 유형</label><select id="a-type"><option>선택해 주세요</option><option>상대방 과실 사고</option><option>자차 수리</option><option>과실 협의 중</option></select></div><div><label class="f" for="a-memo">사고 내용 · 요청 사항</label><textarea id="a-memo" rows="4" placeholder="사고 차량, 수리 예정 공업사, 필요한 차종 등을 적어 주세요."></textarea></div><div style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input id="a-agree" type="checkbox"><label for="a-agree">개인정보 수집 및 이용에 동의합니다.</label></div><div><button type="button" style="min-height: 52px; padding: 0 32px; background: #111; color: #fff; border: 0; font: inherit; font-weight: 700; cursor: pointer; border-radius: 6px">상담 신청하기</button></div></div><div style="border-radius: 12px; background: #111; color: #fff; padding: 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 15px; color: #d6d6d2">급하신 경우 전화가 가장 빠릅니다.</p><a href="tel:070-7806-9177" style="color: #f5b800; font-size: 30px; font-weight: 900; letter-spacing: -0.5px">070-7806-9177</a><p style="font-size: 14px; color: #b5b5b0">24시간 상담 · 광주 · 전남 전지역</p></div></form></section><section style="background: #0c0c0d; color: #fff">
+<div class="wrap" style="padding-top: 36px; padding-bottom: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+<div><p style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px">지금 바로 상담받으세요</p><p style="font-size: 15px; margin-top: 2px; color: #d6d6d2">24시간 상담 · 광주 · 전남 전지역 배차</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="booking.html" style="display: flex; align-items: center; gap: 8px; border: 1px solid #fff; padding: 13px 22px; font-weight: 700; border-radius: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>실시간 예약하기</a>
+<a href="tel:070-7806-9177" style="display: flex; align-items: center; gap: 8px; background: #f5b800; color: #000; padding: 13px 22px; font-weight: 700; border-radius: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화 상담 070-7806-9177</a>
+</div>
+</div>
+</section><footer style="background: #fff; color: #555; font-size: 13px; border-top: 1px solid #e6e6e3">
+<div class="wrap" style="padding-top: 32px; padding-bottom: 32px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 10px; color: #111"><span style="font-weight: 900; font-style: italic; font-size: 20px"><span style="background: #f5b800; color: #000; padding: 1px 9px">GO</span> RENT</span><span style="font-weight: 900; font-size: 16px">고렌트카</span></span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<p>대표 : [대표자명] &nbsp;|&nbsp; 사업자등록번호 : [000-00-00000] &nbsp;|&nbsp; 주소 : [사업장 주소]</p>
+<p>전화 : 070-7806-9177 &nbsp;|&nbsp; 이메일 : [이메일 주소]</p>
+<p>Copyright © 2026 고렌트카. All rights reserved.</p>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="about.html" style="border: 1px solid #c9c9c4; padding: 9px 18px; border-radius: 6px; color: #111; font-weight: 500">오시는 길</a>
+<a href="support.html" style="border: 1px solid #c9c9c4; padding: 9px 18px; border-radius: 6px; color: #111; font-weight: 500">고객센터</a>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% block title %}공지 관리{% endblock %}
+{% block actions %}<a href="/admin/notices#edit" class="btn">새 공지 작성</a>{% endblock %}
+{% block content %}
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:8%">번호</th><th scope="col" style="width:46%">제목</th><th scope="col" style="width:12%">상단 고정</th><th scope="col" style="width:10%">노출</th><th scope="col" style="width:12%">등록일</th><th scope="col" style="width:12%">관리</th></tr></thead>
+<tbody>
+{% for n in rows %}
+<tr><td>{{ n.id }}</td><td>{{ n.title }}</td><td>{{ '고정' if n.is_pinned }}</td><td>{{ '노출' if n.is_visible else '숨김' }}</td><td>{{ n.created_at|ymd }}</td><td><a href="/admin/notices?id={{ n.id }}#edit" class="link">수정</a></td></tr>
+{% else %}
+<tr><td colspan="6" class="muted">등록된 공지가 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+<form id="edit" class="mw960" method="post">
+{{ ui.csrf() }}
+{% if picked %}<input type="hidden" name="id" value="{{ picked.id }}">{% endif %}
+<section class="card gold">
+<h2>공지 {{ '수정' if picked else '작성' }}</h2>
+{{ ui.error_box() }}
+{{ ui.input('nt-title', '제목', 'title', required=true) }}
+{{ ui.textarea('nt-body', '내용', 'body', rows=8) }}
+<div class="checks-row">
+{{ ui.check('nt-pin', '상단 고정', 'is_pinned') }}
+{{ ui.check('nt-show', '홈페이지에 노출', 'is_visible') }}
+</div>
+<div class="btns"><button type="submit" name="action" value="save" class="btn">저장</button>{% if picked %}<button type="submit" name="action" value="delete" class="btn line" formnovalidate data-confirm="이 공지를 삭제할까요? 되돌릴 수 없습니다.">삭제</button>{% endif %}</div>
+</section>
+</form>
+{% endblock %}

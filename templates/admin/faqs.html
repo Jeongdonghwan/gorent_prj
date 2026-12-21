@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% block title %}FAQ 관리{% endblock %}
+{% block actions %}<a href="/admin/faqs#edit" class="btn">새 질문 추가</a>{% endblock %}
+{% block content %}
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:8%">순서</th><th scope="col" style="width:14%">분류</th><th scope="col" style="width:46%">질문</th><th scope="col" style="width:20%">노출 위치</th><th scope="col" style="width:12%">관리</th></tr></thead>
+<tbody>
+{% for q in rows %}
+<tr><td>{{ q.sort_order }}</td><td>{{ q.category }}</td><td>{{ q.question }}</td><td>{{ q.position }}</td><td><a href="/admin/faqs?id={{ q.id }}#edit" class="link">수정</a></td></tr>
+{% else %}
+<tr><td colspan="5" class="muted">등록된 질문이 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+<form id="edit" class="mw960" method="post">
+{{ ui.csrf() }}
+{% if picked %}<input type="hidden" name="id" value="{{ picked.id }}">{% endif %}
+<section class="card gold">
+<h2>질문 {{ '수정' if picked else '작성' }}</h2>
+{{ ui.error_box() }}
+<div class="cols3">
+{{ ui.select('fq-cls', '분류', 'category', categories) }}
+{{ ui.select('fq-pos', '노출 위치', 'position', positions) }}
+{{ ui.input('fq-ord', '순서', 'sort_order', 'text', '1') }}
+</div>
+{{ ui.input('fq-q', '질문', 'question', required=true) }}
+{{ ui.textarea('fq-a', '답변', 'answer') }}
+<div class="btns"><button type="submit" name="action" value="save" class="btn">저장</button>{% if picked %}<button type="submit" name="action" value="delete" class="btn line" formnovalidate data-confirm="이 질문을 삭제할까요? 되돌릴 수 없습니다.">삭제</button>{% endif %}</div>
+</section>
+</form>
+{% endblock %}

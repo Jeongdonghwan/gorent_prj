@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}{% endblock %} | 고렌트 관리자</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="shell">
+<aside class="side-nav">
+<a href="/admin" class="brand"><span class="brand-mark"><span class="brand-go">GO</span> RENT</span><span class="brand-sub">관리자</span></a>
+<nav class="menu">
+{% for href, label in [('/admin', '대시보드'), ('/admin/bookings', '예약 관리'), ('/admin/cars', '차량 관리'), ('/admin/inquiries', '문의 관리'), ('/admin/notices', '공지 관리'), ('/admin/faqs', 'FAQ 관리')] %}
+<a href="{{ href }}"{% if request.path == href or (href != '/admin' and request.path.startswith(href + '/')) %} class="on"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+<div class="side-foot"><a href="/">홈페이지 바로가기 →</a><a href="/admin/logout">로그아웃</a></div>
+</aside>
+<main class="main">
+<div class="top">
+<div><h1>{% block heading %}{{ self.title() }}{% endblock %}</h1></div>
+{% block actions %}{% endblock %}
+</div>
+{% block content %}{% endblock %}
+</main>
+</div>
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body>
+</html>

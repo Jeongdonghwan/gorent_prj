@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% block title %}차량 관리{% endblock %}
+{% block actions %}
+<div class="btns"><a href="/admin/cars" class="btn line">목록으로</a><button type="submit" form="car" class="btn">저장</button></div>
+{% endblock %}
+{% block content %}
+<p class="lead">차량 {{ '수정' if car else '등록' }} <span>· 저장하면 홈페이지 차량 안내에 반영됩니다.</span></p>
+{{ ui.error_box() }}
+<form id="car" class="g2" method="post" enctype="multipart/form-data">
+{{ ui.csrf() }}
+<div class="stack">
+<section class="card">
+<h2>기본 정보</h2>
+<div class="cols3">
+{{ ui.input('cf-no', '차량번호', 'plate_no', 'text', '12가 3456', required=true) }}
+{{ ui.input('cf-name', '차종명', 'name', 'text', '예) 기아 K8', required=true) }}
+{{ ui.select('cf-cls', '분류', 'class', CLASSES.items()|list) }}
+</div>
+<div class="cols4">
+{{ ui.input('cf-year', '연식', 'year', 'text', '2025') }}
+{{ ui.select('cf-fuel', '연료', 'fuel', ['가솔린', '디젤', 'LPG', '하이브리드', '전기']) }}
+{{ ui.select('cf-seat', '승차 인원', 'seats', ['4인승', '5인승', '7인승', '9인승', '11인승']) }}
+{{ ui.select('cf-gear', '변속기', 'gear', ['자동', '수동']) }}
+</div>
+{{ ui.input('cf-opt', '주요 옵션', 'options', 'text', '내비게이션, 후방카메라, 블랙박스') }}
+{{ ui.textarea('cf-desc', '차량 소개 문구', 'description', '차량 상세 페이지에 노출됩니다.') }}
+</section>
+<section class="card">
+<h2>차량 사진</h2>
+<div class="cols5">
+{% for kind in ['대표', '외관', '측면', '실내', '트렁크'] %}
+<div class="stack12" style="gap:6px"><div data-picture-slot class="pic">{% if photos.get(kind) %}<img src="{{ url_for('static', filename=photos[kind]) }}" alt="{{ kind }}">{% else %}{{ '대표 사진' if kind == '대표' else kind }}{% endif %}</div><input type="file" name="photo_{{ loop.index0 }}" accept="image/*" aria-label="{{ kind }} 사진 올리기"></div>
+{% endfor %}
+</div>
+<p class="small muted">대표 사진은 차량 목록과 상세 상단에 쓰입니다.</p>
+</section>
+</div>
+<div class="stack">
+<section class="card gold">
+<h2>운영 설정</h2>
+{{ ui.select('cf-st', '차량 상태', 'status', ['대여가능', '대여중', '정비중']) }}
+{{ ui.input('cf-price', '일 대여료 (원)', 'daily_price', 'text', '홈페이지 표시 금액') }}
+{{ ui.check('cf-show', '홈페이지에 노출', 'is_visible') }}
+{{ ui.check('cf-acc', '사고대차 가능', 'allow_accident') }}
+{{ ui.check('cf-long', '장기렌트 가능', 'allow_long_term') }}
+</section>
+<section class="card">
+<h2>관리 메모</h2>
+{{ ui.textarea('cf-memo', '메모 (홈페이지 미노출)', 'memo', '정비 이력 · 보험 만기일 등') }}
+</section>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ meta.accident.title }}{% endblock %}
+{% block desc %}{{ meta.accident.desc }}{% endblock %}
+{% block content %}
+{{ ui.page_head('사고대차', '사고대차', '사고로 차량을 수리하는 동안, 보험 처리부터 배차까지 고렌트가 한 번에 도와드립니다.') }}
+
+<section class="wrap sec">
+<div class="g2 gap48 ai-c">
+<div class="col gap18">
+<h2 class="h2">수리 기간 동안<br>불편 없이 타실 수 있도록</h2>
+<p class="lead">교통사고나 차량 수리로 내 차를 쓸 수 없는 기간에 대신 이용하는 차량이 사고대차입니다. 전화 한 통이면 보험사 접수 확인부터 차량 배차, 반납까지 고렌트가 진행합니다.</p>
+{{ ui.checks(['보험사 접수 대행', '보험 · 자차 수리 차량 대차', '동급 차종 신속 배차', '광주 · 전남 전지역, 원하시는 곳으로 배차']) }}
+</div>
+{{ ui.pic(site_img('accident-delivery'), '사고대차 차량 인도 사진') }}
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">이런 경우 이용하실 수 있습니다</h2></div>
+<div class="g3">
+<div class="panel"><h3>상대방 과실 사고</h3><p>상대 보험사 접수번호만 알려주시면 대차 절차를 안내해 드립니다.</p></div>
+<div class="panel"><h3>자차 수리</h3><p>자차 보험 또는 자비로 수리하는 기간에도 이용하실 수 있습니다.</p></div>
+<div class="panel"><h3>과실 협의 중인 사고</h3><p>과실 비율이 정해지지 않았어도 먼저 상담받아 보세요.</p></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">진행 절차</h2><p>전화 한 통으로 시작됩니다.</p></div>
+{{ ui.steps([
+  ('상담 전화', '사고 내용과 필요한 차종 확인'),
+  ('보험 접수 확인', '보험사 접수번호 확인 및 대행'),
+  ('차량 배차', '공업사 · 자택 등 원하시는 곳으로'),
+  ('수리 완료 후 반납', '수리가 끝나면 차량 회수'),
+]) }}
+</section>
+
+{% if faqs %}
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">자주 묻는 질문</h2></div>
+{{ ui.faq(faqs) }}
+</section>
+{% endif %}
+
+<section id="consult" class="wrap sec pb80">
+<form class="side box shadow" method="post" action="/accident#consult">
+{{ ui.tokens() }}
+<div class="col gap16">
+<h2>사고대차 상담 신청</h2>
+{{ ui.error_box() }}
+<div class="g2">
+{{ ui.field('a-name', '이름', 'name', required=true) }}
+{{ ui.field('a-tel', '연락처', 'phone', 'tel', '010-0000-0000', required=true) }}
+</div>
+{{ ui.select('a-type', '사고 유형', 'accident_type', [('', '선택해 주세요'), '상대방 과실 사고', '자차 수리', '과실 협의 중']) }}
+{{ ui.textarea('a-memo', '사고 내용 · 요청 사항', 'content', '사고 차량, 수리 예정 공업사, 필요한 차종 등을 적어 주세요.') }}
+{{ ui.agree('a-agree') }}
+<div><button type="submit" class="btn-dark">상담 신청하기</button></div>
+</div>
+<div class="callbox"><p>급하신 경우 전화가 가장 빠릅니다.</p><a href="tel:{{ site.phone }}">{{ site.phone }}</a><p>24시간 상담 · 광주 · 전남 전지역</p></div>
+</form>
+</section>
+
+{{ ui.cta_band() }}
+{% endblock %}

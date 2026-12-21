@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}{{ meta.about.title }}{% endblock %}
+{% block desc %}{{ meta.about.desc }}{% endblock %}
+{% block content %}
+{{ ui.page_head('회사 소개 · 오시는 길', '회사 소개', '광주 · 전남 사고대차 전문, 고렌트입니다.') }}
+
+<section class="wrap sec">
+<div class="g2 gap48 ai-c">
+{{ ui.pic(site_img('office'), '사옥 · 차고지 사진') }}
+<div class="col gap16">
+<h2 class="h2">인사말</h2>
+<p class="lead">고렌트를 찾아 주셔서 감사합니다. 사고로 경황이 없는 순간에도 고객님이 불편 없이 일상을 이어 가실 수 있도록, 상담부터 배차 · 반납까지 책임지고 도와드리겠습니다.</p>
+<p class="lead">[회사 연혁 · 보유 차량 규모 · 강점 등 실제 내용 입력]</p>
+<p class="fw700">고렌트 대표 {{ site.ceo }}</p>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<div class="sh"><h2 class="h2">서비스 지역</h2><p>광주 · 전남 전지역으로 배차해 드립니다.</p></div>
+<div class="g2">
+<div class="panel"><h3>광주광역시</h3><p>동구 · 서구 · 남구 · 북구 · 광산구</p></div>
+<div class="panel"><h3>전라남도</h3><p>목포 · 여수 · 순천 · 나주 · 광양 등 전남 전지역</p></div>
+</div>
+</section>
+
+<section class="wrap sec pb80">
+<div class="sh"><h2 class="h2">오시는 길</h2></div>
+<div class="g2 gap32 ai-s">
+{# 지도 서비스·주소 미정(미정 사항 4) #}
+<div data-picture-slot class="pic">지도 (네이버 · 카카오 지도 연동 자리)</div>
+<div class="tbox"><table class="t"><tbody>
+<tr><th scope="row" class="w30">상호</th><td class="w70">[상호명]</td></tr>
+<tr><th scope="row">대표</th><td>{{ site.ceo }}</td></tr>
+<tr><th scope="row">사업자등록번호</th><td>{{ site.biz_no }}</td></tr>
+<tr><th scope="row">주소</th><td>{{ site.address }}</td></tr>
+<tr><th scope="row">전화</th><td><a href="tel:{{ site.phone }}">{{ site.phone }}</a></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+{{ ui.cta_band() }}
+{% endblock %}

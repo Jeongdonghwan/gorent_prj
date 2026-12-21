@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% block title %}대시보드{% endblock %}
+{% block actions %}<p class="muted">{{ today|ymd }} ({{ '월화수목금토일'[today.weekday()] }})</p>{% endblock %}
+{% block content %}
+<div class="g4">
+<div class="stat"><p>오늘 신규 예약</p><p class="num">{{ stats.new_today }}</p><p class="sub">접수 대기 {{ stats.waiting }}건</p></div>
+<div class="stat"><p>대여 중 차량</p><p class="num">{{ stats.renting }}</p><p class="sub">전체 {{ stats.cars }}대</p></div>
+<div class="stat"><p>오늘 반납 예정</p><p class="num">{{ stats.returns }}</p><p class="sub">회수 일정 확인</p></div>
+<div class="stat"><p>미답변 문의</p><p class="num">{{ stats.unanswered }}</p><p class="sub">문자 · 1:1 문의</p></div>
+</div>
+<div class="g2">
+<section class="stack12">
+<div class="row-head"><h2 class="h2">최근 예약</h2><a href="/admin/bookings">전체 보기 →</a></div>
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:18%">예약번호</th><th scope="col" style="width:14%">고객명</th><th scope="col" style="width:16%">구분</th><th scope="col" style="width:16%">차량</th><th scope="col" style="width:22%">대여 기간</th><th scope="col" style="width:14%">상태</th></tr></thead>
+<tbody>
+{% for b in bookings %}
+<tr><td><a href="/admin/bookings/{{ b.id }}">{{ b.booking_no }}</a></td><td>{{ b.name }}</td><td>{{ b.kind }}</td><td>{{ ui.booking_car(b) }}</td><td>{{ ui.period(b) }}</td><td>{{ ui.badge(b.status) }}</td></tr>
+{% else %}
+<tr><td colspan="6" class="muted">예약이 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+</section>
+<section class="stack12">
+<div class="row-head"><h2 class="h2">최근 문의</h2><a href="/admin/inquiries">전체 보기 →</a></div>
+<div class="feed">
+{% for q in inquiries %}
+<a href="/admin/inquiries?id={{ q.id }}#panel"><div class="feed-head"><span>{{ q.name }} · {{ q.kind }}</span>{{ ui.badge(q.status) }}</div><p class="feed-body">{{ (q.content or q.source)|truncate(60) }}</p><p class="feed-time">{{ q.created_at|mdhm }}</p></a>
+{% else %}
+<a href="/admin/inquiries"><p class="feed-body">문의가 없습니다.</p></a>
+{% endfor %}
+</div>
+</section>
+</div>
+{% endblock %}

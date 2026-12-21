@@ -1,0 +1,116 @@
+/* 관리자 화면 CSS — 시안의 인라인 스타일을 값 그대로 옮긴 것. */
+
+/* ── 시안 <style> 블록 그대로 ── */
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111;background:#f4f4f1;line-height:1.5;font-size:14px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+input,select,textarea{font:inherit;min-height:44px;border:1px solid #c9c9c4;background:#fff;padding:0 12px;box-sizing:border-box;border-radius:6px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;min-width:600px}
+.t th,.t td{text-align:left;padding:12px 14px;border-bottom:1px solid #e2e2dd;vertical-align:middle;white-space:nowrap}
+.t thead th{background:#fafaf8;font-weight:700;border-bottom:1px solid #111}
+.t tbody tr:last-child td{border-bottom:0}
+.tbox{overflow-x:auto;border:1px solid #ddddd8;background:#fff}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+
+/* ── 틀: 왼쪽 메뉴 + 본문 (시안의 min-height 900px 는 화면 높이로) ── */
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+.side-nav{flex:1 1 220px;max-width:100%;background:#0c0c0d;color:#fff;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand-mark{font-weight:900;font-style:italic;font-size:20px}
+.brand-go{background:#f5b800;color:#000;padding:1px 8px}
+.brand-sub{font-size:12px;color:#b5b5b0}
+.menu{display:flex;flex-direction:column;gap:4px}
+.menu a{display:block;padding:12px 16px;border-radius:6px;font-size:15px;color:#d6d6d2}
+.menu a.on{background:#f5b800;color:#000;font-weight:700}
+.side-foot{margin-top:auto;display:flex;flex-direction:column}
+.side-foot a{padding:10px 16px;font-size:14px;color:#b5b5b0}
+.main{flex:999 1 560px;min-width:0;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top h1{font-size:26px;font-weight:900;letter-spacing:-0.5px}
+
+/* ── 공통 조각 ── */
+.muted{color:#555}
+.small{font-size:13px}
+.lead{font-size:16px;font-weight:700}
+.lead span{font-weight:400;color:#555}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;box-sizing:border-box;background:#111;color:#fff;border:1px solid #111;font:inherit;font-weight:700;cursor:pointer;border-radius:6px}
+.btn.line{background:#fff;color:#111}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{font-weight:700;border-bottom:2px solid #f5b800}
+.badge{display:inline-block;padding:3px 10px;font-size:12px;font-weight:700;border-radius:6px}
+.b-wait{background:#ffefb0;color:#4d3900}
+.b-ok{background:#dcecdf;color:#17461f}
+.b-on{background:#111;color:#fff}
+.b-done{background:#e8e8e4;color:#444}
+.b-bad{background:#fbdcd7;color:#7a1a10}
+.card{background:#fff;border:1px solid #ddddd8;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card.gold{border-top:4px solid #f5b800}
+.card.narrow{padding:20px;max-width:720px;gap:12px;box-sizing:border-box}
+.card h2,.h2{font-size:18px;font-weight:900}
+.stack{display:flex;flex-direction:column;gap:20px}
+.stack12{display:flex;flex-direction:column;gap:12px}
+.mw960{max-width:960px}
+.row-head{display:flex;justify-content:space-between;align-items:baseline}
+.row-head a{font-size:13px;font-weight:700}
+.title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title-row p{font-size:20px;font-weight:900}
+.err{background:#fbdcd7;color:#7a1a10;padding:12px 14px;font-weight:700}
+
+/* 폼 */
+.lbl{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.w100{width:100%}
+textarea{padding:10px 12px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;padding:0}
+input[type=file]{min-height:0;padding:6px;font-size:12px;width:100%}
+.check{display:flex;gap:8px;align-items:center}
+.checks-row{display:flex;gap:20px;flex-wrap:wrap}
+.cols2,.cols3,.cols4,.cols5{display:grid;gap:16px}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.filter{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid #ddddd8;padding:16px}
+.grow{flex:1 1 200px}
+@media(max-width:900px){.cols3,.cols4,.cols5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 표 */
+.tbox.plain{border:0}
+.t.kv{min-width:0}
+.t.kv th{color:#555;font-weight:500;width:28%}
+.t.kv td{white-space:normal}
+.t td.wrap{white-space:normal}
+
+/* 대시보드 */
+.stat{background:#fff;border:1px solid #ddddd8;padding:20px}
+.stat p{color:#555}
+.stat .num{font-size:34px;font-weight:900;line-height:1.2;margin-top:4px;color:#111}
+.stat .sub{font-size:13px;margin-top:4px}
+.feed{background:#fff;border:1px solid #ddddd8}
+.feed a{display:block;padding:14px 16px;border-bottom:1px solid #e2e2dd}
+.feed-head{display:flex;justify-content:space-between;gap:8px}
+.feed-head span:first-child{font-weight:700}
+.feed-body{color:#444;margin-top:4px}
+.feed-time{font-size:12px;color:#555;margin-top:2px}
+
+/* 상담 기록 */
+.log{border-left:3px solid #ddddd8;padding-left:12px}
+.log p:first-child{font-size:12px;color:#555}
+.log p:last-child{margin-top:2px;white-space:pre-line}
+.quote{background:#f4f4f1;padding:14px;white-space:pre-line}
+
+/* 사진 자리 */
+.pic{width:100%;aspect-ratio:4 / 3;background:#efefec;color:#555;display:flex;align-items:center;justify-content:center;font-size:13px;position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 로그인 */
+.login-bg{min-height:100vh;background:#0c0c0d;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.login{width:100%;max-width:400px;background:#fff;border-top:4px solid #f5b800;padding:40px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px}
+.login-brand{display:flex;align-items:center;gap:10px}
+.login-brand .brand-mark{font-size:24px}
+.login-brand .brand-go{padding:1px 10px}
+.login-brand .brand-sub{font-size:13px;color:#555}
+.login h1{font-size:24px;font-weight:900;letter-spacing:-0.5px}
+.login-btn{display:flex;align-items:center;justify-content:center;min-height:50px;background:#111;color:#fff;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:6px;cursor:pointer}

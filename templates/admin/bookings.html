@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% import "admin/_ui.html" as ui with context %}
+{% set form = request.args %}
+{% block title %}예약 관리{% endblock %}
+{% block actions %}
+<div class="btns"><a href="{{ url_for('admin.bookings_csv', **request.args) }}" class="btn line">엑셀 다운로드</a><a href="/admin/bookings/new" class="btn">예약 직접 등록</a></div>
+{% endblock %}
+{% block content %}
+<form class="filter" method="get">
+{{ ui.select('f-st', '상태', 'status', [('', '전체'), '접수대기', '배차확정', '대여중', '반납완료', '취소'], request.args.get('status', ''), grow=false) }}
+{{ ui.select('f-kd', '구분', 'kind', [('', '전체'), '사고대차', '단기렌트', '장기렌트'], request.args.get('kind', ''), grow=false) }}
+<div><label for="f-d" class="lbl">대여일</label><input id="f-d" name="start" type="date" value="{{ request.args.get('start', '') }}"></div>
+<div class="grow"><label for="f-q" class="lbl">검색</label><input id="f-q" name="q" type="search" class="w100" placeholder="고객명 · 연락처 · 예약번호" value="{{ request.args.get('q', '') }}"></div>
+<button type="submit" class="btn">검색</button>
+</form>
+<div class="tbox"><table class="t">
+<thead><tr><th scope="col" style="width:12%">예약번호</th><th scope="col" style="width:10%">고객명</th><th scope="col" style="width:15%">연락처</th><th scope="col" style="width:11%">구분</th><th scope="col" style="width:11%">차량</th><th scope="col" style="width:17%">대여 기간</th><th scope="col" style="width:12%">상태</th><th scope="col" style="width:12%">관리</th></tr></thead>
+<tbody>
+{% for b in rows %}
+<tr><td>{{ b.booking_no }}</td><td>{{ b.name }}</td><td>{{ b.phone|mask_phone }}</td><td>{{ b.kind }}</td><td>{{ ui.booking_car(b) }}</td><td>{{ ui.period(b) }}</td><td>{{ ui.badge(b.status) }}</td><td><a href="/admin/bookings/{{ b.id }}" class="link">상세</a></td></tr>
+{% else %}
+<tr><td colspan="8" class="muted">조건에 맞는 예약이 없습니다.</td></tr>
+{% endfor %}
+</tbody>
+</table></div>
+<p class="muted">총 {{ total }}건 · {{ page }} / {{ pages }} 페이지
+{%- set args = request.args.to_dict() %}
+{%- if page > 1 %}{% set _ = args.update(page=page - 1) %} &nbsp; <a href="{{ url_for('admin.bookings', **args) }}" class="link">이전</a>{% endif %}
+{%- if page < pages %}{% set _ = args.update(page=page + 1) %} &nbsp; <a href="{{ url_for('admin.bookings', **args) }}" class="link">다음</a>{% endif %}</p>
+{% endblock %}

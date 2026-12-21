@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고렌트 장기렌트</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111;background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p,ul{margin:0;padding:0}li{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.g2,.g3,.g4,.side{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.side{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:start}
+input,select,textarea{font:inherit;min-height:48px;border:1px solid #c9c9c4;background:#fff;padding:10px 12px;box-sizing:border-box;width:100%;border-radius:6px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;padding:0;flex:none}
+label.f{font-size:13px;font-weight:700;display:block;margin-bottom:6px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{text-align:left;padding:13px 14px;border-bottom:1px solid #e2e2dd;vertical-align:middle}
+.t thead th{background:#f4f4f1;font-weight:700;border-bottom:1px solid #111}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.tbox{overflow-x:auto;border:1px solid #ddddd8;background:#fff;border-radius:10px}
+.bookwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.book{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:14px;align-items:end}
+.g3m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.85fr);gap:20px}
+@media(max-width:900px){.bookwrap,.book,.g3m{grid-template-columns:minmax(0,1fr)}.g2,.g3,.side{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none!important}}
+</style>
+</head>
+<body>
+<div style="width: 100%">
+<div style="background: #0c0c0d; color: #d6d6d2; font-size: 13px">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; min-height: 38px; flex-wrap: wrap; gap: 8px">
+<span>24시간 상담·문의 <a href="tel:070-7806-9177" style="color: #f5b800; font-weight: 700; margin-left: 6px; font-size: 15px">070-7806-9177</a></span>
+<span style="display: flex; gap: 14px"><a href="about.html">회사 소개</a><span aria-hidden="true" style="color: #555">|</span><a href="about.html">오시는 길</a></span>
+</div>
+</div>
+<header style="background: #fff; color: #111; border-bottom: 1px solid #e6e6e3">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 24px; flex-wrap: wrap">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px">
+<span style="display: flex; align-items: center; font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: -0.5px">
+<span style="background: #f5b800; color: #000; padding: 1px 11px 1px 9px; transform: skewX(-10deg)">GO</span>
+<span style="margin-left: 7px">RENT</span>
+</span>
+<span style="display: flex; flex-direction: column; line-height: 1.15; border-left: 1px solid #cfcfca; padding-left: 10px"><span style="font-weight: 900; font-size: 18px">고렌트카</span><span style="font-size: 10px; letter-spacing: 1.5px; color: #555">GWANGJU · JEONNAM</span></span>
+</a>
+<nav class="nav" style="display: flex; gap: 34px; font-size: 16px; font-weight: 500">
+<a href="index.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">홈</a>
+<a href="cars.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">차량 안내</a>
+<a href="accident.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">사고대차</a>
+<a href="long-term.html" style="font-weight: 700; padding-bottom: 4px; border-bottom: 3px solid #f5b800">장기렌트</a>
+<a href="booking.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">실시간 예약</a>
+<a href="support.html" style="padding-bottom: 4px; border-bottom: 3px solid transparent">고객센터</a>
+</nav>
+<a href="support.html" style="display: flex; align-items: center; gap: 8px; background: #111; color: #fff; font-weight: 700; padding: 11px 18px; font-size: 15px; border-radius: 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 5h16v11H9l-5 4z"/></svg>실시간 상담 <span aria-hidden="true">›</span></a>
+</div>
+</header><section style="background: #0c0c0d; color: #fff; border-top: 1px solid #2a2a2a; padding: 56px 0 60px">
+<div class="wrap">
+<p style="font-size: 14px; color: #b5b5b0">홈 &nbsp;/&nbsp; <span style="color: #f5b800">장기렌트</span></p>
+<h1 style="font-size: 44px; font-weight: 900; letter-spacing: -1px; margin-top: 14px; line-height: 1.2">장기렌트</h1>
+<p style="font-size: 18px; color: #d6d6d2; margin-top: 12px; max-width: 640px">초기 비용 부담 없이, 월 렌트료 하나로 장기간 편리하게 이용하세요.</p>
+</div>
+</section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div style="margin-bottom: 24px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">장기렌트가 좋은 이유</h2></div><div class="g4"><div style="border-radius: 12px; background: #f3f4f6; padding: 24px"><h3 style="font-size: 19px; font-weight: 900">초기 비용 부담 없이</h3><p style="font-size: 15px; color: #444; margin-top: 8px">차량 구입 비용 없이 월 렌트료만으로 이용합니다.</p></div><div style="border-radius: 12px; background: #f3f4f6; padding: 24px"><h3 style="font-size: 19px; font-weight: 900">세금 · 보험료 포함</h3><p style="font-size: 15px; color: #444; margin-top: 8px">자동차세와 보험료가 월 렌트료에 포함됩니다.</p></div><div style="border-radius: 12px; background: #f3f4f6; padding: 24px"><h3 style="font-size: 19px; font-weight: 900">정비 서비스 제공</h3><p style="font-size: 15px; color: #444; margin-top: 8px">소모품 교환과 정기 점검을 지원합니다.</p></div><div style="border-radius: 12px; background: #f3f4f6; padding: 24px"><h3 style="font-size: 19px; font-weight: 900">법인 · 개인 모두 가능</h3><p style="font-size: 15px; color: #444; margin-top: 8px">사업자는 비용 처리 상담도 함께 받으실 수 있습니다.</p></div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div class="g2"><div style="border: 1px solid #e2e2dd; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 24px; font-weight: 900">개인 고객</h2><ul style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>계약 기간 [12 ~ 60개월]</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>필요 서류: 운전면허증, [추가 서류]</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>만기 시 반납 또는 [인수 조건]</span></li></ul></div><div style="border: 1px solid #e2e2dd; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 24px; font-weight: 900">법인 · 개인사업자</h2><ul style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>계약 기간 [12 ~ 60개월]</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>필요 서류: 사업자등록증, [추가 서류]</span></li><li style="display: flex; gap: 8px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg><span>업무용 차량 여러 대 계약 상담 가능</span></li></ul></div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 0px"><div style="margin-bottom: 24px"><h2 style="font-size: 30px; font-weight: 900; letter-spacing: -0.5px">진행 절차</h2></div><div class="g4" style="gap: 14px"><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 01</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">견적 문의</h3><p style="font-size: 14px; color: #555; margin-top: 4px">차종 · 기간 · 조건 상담</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 02</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">심사 · 계약</h3><p style="font-size: 14px; color: #555; margin-top: 4px">서류 확인 후 계약 체결</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 03</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">차량 인도</h3><p style="font-size: 14px; color: #555; margin-top: 4px">원하시는 곳으로 배차</p></div><div style="border: 1px solid #ddddd8; border-radius: 10px; padding: 20px"><p style="font-size: 15px; font-weight: 900; color: #8a6500">STEP 04</p><h3 style="font-size: 18px; font-weight: 700; margin-top: 6px">이용 · 정비 지원</h3><p style="font-size: 14px; color: #555; margin-top: 4px">계약 기간 동안 관리 지원</p></div></div></section><section class="wrap" style="padding-top: 72px; padding-bottom: 80px"><form style="border: 1px solid #e2e2dd; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.07); padding: 32px; display: flex; flex-direction: column; gap: 16px"><h2 style="font-size: 24px; font-weight: 900">장기렌트 견적 문의</h2><div class="g3"><div><label class="f" for="l-name">이름 / 상호</label><input id="l-name" type="text" placeholder=""></div><div><label class="f" for="l-tel">연락처</label><input id="l-tel" type="tel" placeholder="010-0000-0000"></div><div><label class="f" for="l-kind">구분</label><select id="l-kind"><option>개인</option><option>개인사업자</option><option>법인</option></select></div></div><div class="g3"><div><label class="f" for="l-car">희망 차종</label><input id="l-car" type="text" placeholder="예) K8, 쏘렌토"></div><div><label class="f" for="l-term">계약 기간</label><select id="l-term"><option>선택해 주세요</option><option>12개월</option><option>24개월</option><option>36개월</option><option>48개월</option><option>60개월</option></select></div><div><label class="f" for="l-km">연간 주행거리</label><select id="l-km"><option>선택해 주세요</option><option>1만 km 이하</option><option>2만 km 이하</option><option>3만 km 이하</option><option>무제한</option></select></div></div><div><label class="f" for="l-memo">문의 내용</label><textarea id="l-memo" rows="4" placeholder=""></textarea></div><div style="display: flex; gap: 10px; align-items: center; font-size: 14px"><input id="l-agree" type="checkbox"><label for="l-agree">개인정보 수집 및 이용에 동의합니다.</label></div><div><button type="button" style="min-height: 52px; padding: 0 32px; background: #111; color: #fff; border: 0; font: inherit; font-weight: 700; cursor: pointer; border-radius: 6px">견적 문의하기</button></div></form></section><section style="background: #0c0c0d; color: #fff">
+<div class="wrap" style="padding-top: 36px; padding-bottom: 36px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+<div><p style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px">지금 바로 상담받으세요</p><p style="font-size: 15px; margin-top: 2px; color: #d6d6d2">24시간 상담 · 광주 · 전남 전지역 배차</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="booking.html" style="display: flex; align-items: center; gap: 8px; border: 1px solid #fff; padding: 13px 22px; font-weight: 700; border-radius: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>실시간 예약하기</a>
+<a href="tel:070-7806-9177" style="display: flex; align-items: center; gap: 8px; background: #f5b800; color: #000; padding: 13px 22px; font-weight: 700; border-radius: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화 상담 070-7806-9177</a>
+</div>
+</div>
+</section><footer style="background: #fff; color: #555; font-size: 13px; border-top: 1px solid #e6e6e3">
+<div class="wrap" style="padding-top: 32px; padding-bottom: 32px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 10px; color: #111"><span style="font-weight: 900; font-style: italic; font-size: 20px"><span style="background: #f5b800; color: #000; padding: 1px 9px">GO</span> RENT</span><span style="font-weight: 900; font-size: 16px">고렌트카</span></span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<p>대표 : [대표자명] &nbsp;|&nbsp; 사업자등록번호 : [000-00-00000] &nbsp;|&nbsp; 주소 : [사업장 주소]</p>
+<p>전화 : 070-7806-9177 &nbsp;|&nbsp; 이메일 : [이메일 주소]</p>
+<p>Copyright © 2026 고렌트카. All rights reserved.</p>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="about.html" style="border: 1px solid #c9c9c4; padding: 9px 18px; border-radius: 6px; color: #111; font-weight: 500">오시는 길</a>
+<a href="support.html" style="border: 1px solid #c9c9c4; padding: 9px 18px; border-radius: 6px; color: #111; font-weight: 500">고객센터</a>
+</div>
+</div>
+</footer>
+</div>
+</body>
+</html>

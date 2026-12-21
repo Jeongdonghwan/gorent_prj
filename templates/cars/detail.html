@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}광주 {{ car.name }} 렌트·사고대차 | 고렌트카{% endblock %}
+{% block desc %}광주·전남 {{ car.name }} 렌트카. {{ car.class|label }}{% if car.year %} · {{ car.year }}년식{% endif %}{% if car.fuel %} · {{ car.fuel }}{% endif %}. 24시간 상담, 원하시는 곳으로 배차. 고렌트카 {{ site.phone }}{% endblock %}
+{% block content %}
+{% set kinds = (['사고대차'] if car.allow_accident else []) + ['단기렌트'] + (['장기렌트'] if car.allow_long_term else []) %}
+<section class="wrap crumb"><p>홈 &nbsp;/&nbsp; <a href="/cars">차량 안내</a> &nbsp;/&nbsp; {{ car.name }}</p></section>
+
+<section class="wrap pt20">
+<div class="side">
+<div class="col gap12">
+{{ ui.pic(photos.get('대표'), car.name ~ ' 대표 사진', 'pic wide') }}
+<div class="g4 gap12">
+{% for k in ['외관', '측면', '실내', '트렁크'] %}
+{{ ui.pic(photos.get(k), k) }}
+{% endfor %}
+</div>
+</div>
+<div class="cd">
+<p class="note">{{ car.class|label }}</p>
+<h1>{{ car.name }}</h1>
+<p class="lead">{{ kinds|join(' · ') }}{{ ' 모두' if kinds|length == 3 }} 이용 가능합니다.</p>
+{% if car.description %}<p class="lead">{{ car.description }}</p>{% endif %}
+<div class="price"><p>대여료</p><p class="amt">{{ car.daily_price|won if car.daily_price else '[일 대여료]' }} <span>/ 1일 기준</span></p><p>사고대차는 보험 처리 기준에 따라 안내해 드립니다.</p></div>
+<a href="/booking?car_id={{ car.id }}" class="cd-btn dark">이 차량으로 예약하기</a>
+<a href="tel:{{ site.phone }}" class="cd-btn gold">전화 상담 {{ site.phone }}</a>
+</div>
+</div>
+</section>
+
+<section class="wrap sec pb80">
+<div class="g2 gap48">
+<div>
+<div class="sh"><h2 class="h2">차량 정보</h2></div>
+<div class="tbox"><table class="t"><tbody>
+<tr><th scope="row" class="w30">차종</th><td class="w70">{{ car.class|label }}</td></tr>
+<tr><th scope="row">연식</th><td>{{ car.year or '[연식]' }}</td></tr>
+<tr><th scope="row">연료</th><td>{{ car.fuel or '[연료]' }}</td></tr>
+<tr><th scope="row">승차 인원</th><td>{{ car.seats }}</td></tr>
+<tr><th scope="row">변속기</th><td>{{ car.gear }}</td></tr>
+<tr><th scope="row">주요 옵션</th><td>{{ car.options or '[내비게이션 · 후방카메라 · 블랙박스 등]' }}</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<div class="sh"><h2 class="h2">대여 조건</h2></div>
+{# 실제 대여 조건을 받기 전이라 시안의 [ ] 표시 그대로(미정 사항 5) #}
+{{ ui.checks(['만 [  ]세 이상, 운전면허 취득 [  ]년 이상', '대여 시 운전면허증 지참', '자차 보험 [포함 / 선택] · 면책금 [금액]', '광주 · 전남 전지역 배차 및 회수 가능']) }}
+<p class="note mt20">세부 조건은 상담 시 안내해 드립니다.</p>
+</div>
+</div>
+</section>
+
+{{ ui.cta_band() }}
+{% endblock %}
