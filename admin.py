@@ -249,7 +249,7 @@ def save_photo(car_id, kind, file):
     old = db.one("SELECT path FROM car_photos WHERE car_id = %s AND kind = %s", (car_id, kind))
     db.execute("INSERT INTO car_photos (car_id, kind, path) VALUES (%s, %s, %s) ON DUPLICATE KEY UPDATE path = VALUES(path)",
                (car_id, kind, path))
-    if old:
+    if old and old["path"].startswith("uploads/"):  # 샘플 차량은 static/img 의 공용 사진을 가리킨다 — 지우지 않는다
         try:
             os.remove(os.path.join(current_app.static_folder, old["path"]))
         except OSError:

@@ -344,6 +344,22 @@ def init_db():
     print(f"표 {len(statements)}개 준비 완료")
 
 
+@app.cli.command("seed-cars")
+def seed_cars():
+    """시안의 차량 12대를 샘플로 넣는다(차량 표가 비어 있을 때만). 연식·연료·요금은 비워 둔다."""
+    if db.one("SELECT COUNT(*) AS n FROM cars")["n"]:
+        raise click.ClickException("이미 차량이 있어 넣지 않았습니다.")
+    names = {"경차소형": ["모닝", "레이", "스파크"], "준중형중형": ["아반떼", "K5", "쏘나타", "K8"],
+             "SUVRV": ["투싼", "스포티지", "쏘렌토"], "수입차": ["벤츠", "BMW"]}  # 시안 cars.html 의 차량 12대
+    n = 0
+    for i, (cls, cars) in enumerate(names.items(), 1):
+        for name in cars:
+            n += 1
+            car_id = db.execute("INSERT INTO cars (plate_no, name, `class`) VALUES (%s, %s, %s)", (f"샘플-{n:02d}", name, cls))
+            db.execute("INSERT INTO car_photos (car_id, kind, path) VALUES (%s, '대표', %s)", (car_id, f"img/class-{i}.jpg"))
+    print(f"샘플 차량 {n}대 저장 완료")
+
+
 @app.cli.command("create-admin")
 @click.argument("username")
 @click.password_option()
