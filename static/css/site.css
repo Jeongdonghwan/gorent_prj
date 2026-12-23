@@ -360,3 +360,17 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .callbox a{font-size:26px;white-space:nowrap}
 .t thead th{white-space:nowrap}
 }
+
+/* ── 넓은 화면: 예약 절차를 본문 오른쪽 빈 곳으로 ── */
+.side-host{position:relative}
+@media(min-width:1660px){
+.sec-steps{position:absolute;top:0;bottom:0;left:calc(50% + 620px);width:196px;max-width:none;margin:0;padding:96px 0 48px}
+.steps-in{position:sticky;top:120px}
+.steps-head{display:block;margin-bottom:14px}
+.steps-head .h-sec{font-size:20px}
+.steps-head p{margin-top:4px}
+.steps{flex-direction:column;flex-wrap:nowrap}
+.step{flex:none}
+.step-arrow{display:none}
+.sec-info{padding-bottom:64px}
+}

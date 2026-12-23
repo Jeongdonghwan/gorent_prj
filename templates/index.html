@@ -10,7 +10,7 @@
 <div class="wrap hero-in">
 <div class="hero-col">
 <div>
-<p class="hero-kicker">사고대차 전문</p>
+<p class="hero-kicker">장기 · 단기 · 사고대차</p>
 <h1>고렌트카</h1>
 <p class="hero-sub">전차종 보유 · 24시간 상담 · 신속 배차 서비스</p>
 </div>
@@ -28,6 +28,8 @@
 <div aria-hidden="true" class="hero-dots"><span class="on"></span><span></span><span></span></div>
 </section>
 
+{# 넓은 화면(1660px~)에서는 예약 절차가 오른쪽 빈 곳에 세로로 붙어 따라온다 #}
+<div class="side-host">
 <section id="booking" class="wrap qb">
 {# 선택값을 들고 예약 페이지로 넘어간다 #}
 <form class="bookwrap qb-form" method="get" action="/booking">
@@ -108,6 +110,7 @@
 </section>
 
 <section class="wrap sec-steps">
+<div class="steps-in">
 <div class="steps-head">
 <h2 class="h-sec">예약 절차 안내</h2>
 <p>간단한 절차로 빠르게 예약하세요.</p>
@@ -125,7 +128,9 @@
 <div class="step">{{ icon(ic, 32, 1.5) }}<div><h3>{{ title }}</h3><p>{{ desc }}</p></div></div>
 {% endfor %}
 </div>
+</div>
 </section>
+</div>
 
 <section class="strip">
 <div class="wrap g4 strip-in">
