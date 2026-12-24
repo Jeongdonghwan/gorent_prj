@@ -17,7 +17,7 @@
 <a href="{{ href }}"{% if request.path == href or (href != '/admin' and request.path.startswith(href + '/')) %} class="on"{% endif %}>{{ label }}</a>
 {% endfor %}
 </nav>
-<div class="side-foot"><a href="/">홈페이지 바로가기 →</a><a href="/admin/logout">로그아웃</a></div>
+<div class="side-foot"><a href="/">홈페이지 바로가기 →</a><a href="/admin/password">비밀번호 변경</a><a href="/admin/logout">로그아웃</a></div>
 </aside>
 <main class="main">
 <div class="top">

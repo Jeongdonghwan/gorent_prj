@@ -114,3 +114,5 @@ input[type=file]{min-height:0;padding:6px;font-size:12px;width:100%}
 .login-brand .brand-sub{font-size:13px;color:#555}
 .login h1{font-size:24px;font-weight:900;letter-spacing:-0.5px}
 .login-btn{display:flex;align-items:center;justify-content:center;min-height:50px;background:#111;color:#fff;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:6px;cursor:pointer}
+.mw480{max-width:480px}
+.done{background:#dcf3e1;color:#14532d;padding:12px 14px;font-weight:700}

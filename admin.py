@@ -9,7 +9,7 @@ from datetime import date
 import pymysql
 from flask import Blueprint, Response, abort, current_app, redirect, render_template, request, session, url_for
 from PIL import Image, ImageOps
-from werkzeug.security import check_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 import core
 import db
@@ -50,6 +50,25 @@ def login():
 def logout():
     session.clear()
     return redirect(url_for("admin.login"))
+
+
+@bp.route("/password", methods=["GET", "POST"])
+def password():
+    """로그인한 관리자 본인의 비밀번호 변경. 현재 비밀번호를 다시 확인한다."""
+    error = done = None
+    if request.method == "POST":
+        f = request.form
+        row = db.one("SELECT password_hash FROM admins WHERE id = %s", (session["admin_id"],))
+        if not row or not check_password_hash(row["password_hash"], f.get("current", "")):
+            error = "현재 비밀번호가 맞지 않습니다."
+        elif len(f.get("new", "")) < 8:
+            error = "새 비밀번호는 8자 이상이어야 합니다."
+        elif f["new"] != f.get("confirm"):
+            error = "새 비밀번호와 확인 입력이 서로 다릅니다."
+        else:
+            db.execute("UPDATE admins SET password_hash = %s WHERE id = %s", (generate_password_hash(f["new"]), session["admin_id"]))
+            done = "비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요."
+    return render_template("admin/password.html", error=error, done=done)
 
 
 # ── 대시보드 ──

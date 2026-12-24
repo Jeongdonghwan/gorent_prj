@@ -149,5 +149,11 @@ assert "예약은 어떻게 하나요?" not in c.get("/accident").get_data(as_te
 with app.app_context():
     db.execute("DELETE FROM cars WHERE id = %s", (car_id,))
 os.remove(photo_file)
+# 비밀번호 변경: 현재 비밀번호가 틀리면 거절, 맞으면 새 비밀번호로만 로그인된다
+pw = lambda cur, new: c.post("/admin/password", data={**csrf, "current": cur, "new": new, "confirm": new}).get_data(as_text=True)
+assert "맞지 않습니다" in pw("wrong", "new-pass-5678") and "8자 이상" in pw("test-pass-1234", "short")
+assert "바꿨습니다" in pw("test-pass-1234", "new-pass-5678")
 assert c.get("/admin/logout").status_code == 302 and c.get("/admin").status_code == 302
+assert c.post("/admin/login", data={**tokens("/admin/login"), "username": "tester", "password": "test-pass-1234"}).status_code == 200
+assert c.post("/admin/login", data={**tokens("/admin/login"), "username": "tester", "password": "new-pass-5678"}).status_code == 302
 print("전체 흐름 ok")
